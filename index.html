@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จำลองข้อสอบสภาการพยาบาลผู้ใหญ่</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #eff6ff; /* blue-50 */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #dbeafe;
+            }
+        }
+        
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .selected-choice {
+            background-color: #dbeafe !important; /* blue-100 */
+            border-color: #2563eb !important; /* blue-600 */
+            color: #1e3a8a !important; /* blue-900 */
+        }
+        .selected-choice-mark {
+            background-color: #2563eb !important; /* blue-600 */
+            border-color: #2563eb !important;
+            color: white !important;
+        }
+
+        .correct {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #064e3b !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark { background-color: #10b981 !important; color: white !important; border-color: #10b981 !important; }
+        .wrong-mark { background-color: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+        
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #bfdbfe; border-radius: 10px; }
+        
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #eff6ff;
+            margin: 0 auto 1.5rem;
+            background-color: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
+        }
+        .copyright-text {
+            font-size: 11px;
+            color: #93c5fd; /* blue-300 */
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <div id="quiz-header" class="hidden bg-blue-600 text-white px-6 py-4 shadow-md z-20 shrink-0">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-lg font-bold text-white">วิเคราะห์สภาฯ การพยาบาลผู้ใหญ่</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="bg-blue-500 text-[10px] px-2 py-0.5 rounded-full border border-blue-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-blue-700 px-3 py-1 rounded-full text-sm font-bold border border-blue-500 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">0</span>
+                </div>
+            </div>
+            <div class="w-full bg-blue-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-blue-200 h-full transition-all duration-300" style="width: 2.5%"></div>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50 flex flex-col" id="content-area">
+            
+            <div id="start-screen" class="relative flex-1 flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="logo-container">
+                    <img id="main-logo" src="https://lh3.googleusercontent.com/pw/AP1GczOhXkW4oWwrsLnG0l496-ZmoL2P8kBT3KJ4xIbToTSMaA__Sz5x0L1x3mu0_ppAq74cXYnGlUO9KxYqKxh2YEstUaCZM1hoKHiUULQ6y2e7LvOQE1gyznDaU0Qptj5oSLdfbV7-FOWTpnbRUrpCeNrmMQ=w915-h915-s-no-gm?authuser=0" alt="Logo" class="w-full h-full object-cover" 
+                         onerror="this.src='https://cdn-icons-png.flaticon.com/512/3844/3844621.png';">
+                </div>
+
+                <h2 class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1">Adult Nursing</h2>
+                <h1 class="text-2xl font-extrabold text-slate-800 mb-1 leading-tight tracking-tight">
+                    จำลองข้อสอบสภา<br>การพยาบาลผู้ใหญ่
+                </h1>
+                <span class="text-blue-500 text-lg font-bold mb-2">(ครอบคลุม Test Blueprint)</span>
+                
+                <p class="text-slate-600 font-medium mb-8 text-lg mt-2">
+                    <span class="block text-blue-500 font-bold mb-1">(สุ่มโจทย์)</span>
+                    <span id="display-total-q">จำนวน 40 ข้อ</span>
+                </p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-700 transition-all shadow-xl shadow-blue-100 flex items-center justify-center gap-3 group mb-12">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+
+                <div class="mt-auto pb-4 flex flex-col items-center gap-2">
+                    <div class="bg-blue-50 px-6 py-2.5 rounded-full border border-blue-100 shadow-sm">
+                        <span class="text-sm font-bold text-blue-800 tracking-wide">การพยาบาลเม่นหนาม</span>
+                    </div>
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+
+            <div id="result-screen" class="hidden fade-in py-6 flex-1 flex flex-col text-center">
+                <div class="text-center mb-8">
+                    <div class="w-40 h-40 mx-auto mb-4 drop-shadow-md">
+                        <img id="result-image" src="" alt="Result" class="w-full h-full object-contain">
+                    </div>
+                    <h2 id="result-title" class="text-2xl font-bold text-slate-800 tracking-tight text-center">ส่งข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light text-center mt-1">สรุปผลการประเมินของคุณ</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-8 text-center">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="block text-3xl font-bold text-blue-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                        <span class="block text-3xl font-bold text-blue-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">เวลาที่ใช้</span>
+                    </div>
+                </div>
+                <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-blue-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-blue-700" id="result-percent">0%</span>
+                </div>
+                <div class="space-y-3 mb-10">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-blue-600 text-blue-600 font-bold rounded-xl hover:bg-blue-50 transition-colors shadow-sm border-2">ตรวจสอบเฉลยละเอียด</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-all shadow-lg font-bold">กลับหน้าแรก</button>
+                </div>
+                <div class="mt-auto text-center pb-2">
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+
+            <div id="question-view" class="hidden flex-1 flex flex-col">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
+                    <span class="text-blue-600 font-bold text-xs block mb-2 uppercase tracking-widest tracking-tighter" id="question-mode-title">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in mb-6">
+                    <div id="explanation-content" class="text-slate-700 text-[14px] leading-relaxed"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-600 font-medium flex items-center justify-center gap-2 shadow-sm transition-colors hover:bg-slate-50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ย้อนกลับ
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center gap-2 shadow-md transition-all hover:bg-blue-700">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-4">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-xl text-sm text-slate-600 bg-white shadow-sm outline-none"></select>
+                </div>
+                
+                <div class="text-center pb-2">
+                    <span class="copyright-text">© ลิขสิทธิ์ของการพยาบาลเม่นหนาม</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ข้อมูลข้อสอบวิชาการพยาบาลผู้ใหญ่ จำนวน 40 ข้อ ตามที่ให้มา
+        var allQuestions = [
+            {
+                id: 1,
+                q: "ผู้ป่วยหญิงอายุ 50 ปี ได้รับการวินิจฉัยเป็นมะเร็งปากมดลูก (CA Cervix) มารับการรักษาด้วยการใส่แร่กัมมันตภาพรังสี (Brachytherapy) ขณะพยาบาลเข้าไปประเมินสัญญาณชีพ ผู้ป่วยบ่นปวดหน่วงท้องน้อยมากและรู้สึกเหมือนมีสิ่งแปลกปลอมหลุดออกมา พยาบาลเปิดผ้าห่มดูพบว่าแท่งบรรจุแร่เลื่อนหลุดออกมาอยู่ที่บริเวณปากช่องคลอด การพยาบาลอันดับแรก (First priority) ที่เหมาะสมที่สุดคือข้อใด?",
+                choices: [
+                    "รีบใช้มือสวมถุงมือปราศจากเชื้อดันแท่งแร่กลับเข้าไปในช่องคลอดทันที",
+                    "ให้ผู้ป่วยนอนพักนิ่งๆ บนเตียง (Absolute bed rest) และรีบรายงานแพทย์ทันที",
+                    "ใช้คีมยาว (Long forceps) คีบแท่งแร่ใส่ในภาชนะที่บุด้วยตะกั่ว (Lead container) ที่เตรียมไว้ในห้อง",
+                    "ประเมินสัญญาณชีพ ให้ยาแก้ปวดตามแผนการรักษา และใช้ผ้าก๊อซสะอาดปิดคลุมแร่ไว้"
+                ],
+                ans: 3,
+                correct_exp: "หลักการพยาบาลผู้ป่วยใส่แร่เมื่อแร่หลุด (Dislodgement) สิ่งสำคัญที่สุดคือ \"ความปลอดภัยจากรังสี (Radiation safety)\" ทั้งต่อตัวผู้ป่วยและบุคลากร ห้ามใช้มือสัมผัสเด็ดขาด พยาบาลต้องใช้คีมด้ามยาวคีบแร่ใส่ลงในกล่องตะกั่วที่ต้องเตรียมไว้ในห้องผู้ป่วยเสมอ เพื่อตัดการกระจายของรังสีทันที",
+                wrong_exp: "ข้อ 1. ผิดร้ายแรง ห้ามใช้มือจับแร่และห้ามดันกลับเอง <br>ข้อ 2. การรายงานแพทย์เป็นสิ่งที่ต้องทำ แต่ไม่ใช่ \"อันดับแรก\" ต้องจัดการแหล่งกำเนิดรังสีก่อน <br>ข้อ 4. ไม่ได้ช่วยป้องกันการแผ่รังสี",
+                trick: "แร่หลุด ห้ามจับ คีบใส่ตะกั่ว โทรหาหมอ (คีมยาว > กล่องตะกั่ว > รายงานแพทย์)",
+                flip_trick: "หากโจทย์ถามถึง \"การพยาบาลเพื่อป้องกันแร่หลุด\" คำตอบจะเป็น การให้ผู้ป่วยนอนราบ (Bed rest) ไม่ยกศีรษะสูงเกิน 30 องศา และใส่สายสวนปัสสาวะคาไว้ (Retained Foley's catheter) เพื่อลดการเบ่ง"
+            },
+            {
+                id: 2,
+                q: "ผู้ป่วยหญิงอายุ 28 ปี มาด้วยอาการปวดท้องน้อยเฉียบพลัน มีไข้สูง 39.0°C ตรวจอัลตราซาวนด์พบหนองบริเวณปีกมดลูกและรังไข่ (Tubo-ovarian abscess: TOA) แพทย์รับไว้รักษาในโรงพยาบาลและให้ยาปฏิชีวนะทางหลอดเลือดดำ (IV antibiotics) ข้อใดคือการพยาบาลที่สำคัญที่สุดเพื่อป้องกันภาวะแทรกซ้อนที่รุนแรงในผู้ป่วยรายนี้?",
+                choices: [
+                    "จัดท่านอนศีรษะสูง 45 องศา (Semi-Fowler's position) เพื่อให้หนองไหลลงสู่ส่วนล่างของอุ้งเชิงกราน",
+                    "ประคบอุ่นบริเวณท้องน้อย (Warm compression) เพื่อลดอาการปวดและเพิ่มการไหลเวียนเลือด",
+                    "ดูแลให้ได้รับยาแก้ปวดกลุ่ม NSAIDs เพื่อลดการอักเสบและลดไข้",
+                    "แนะนำให้ผู้ป่วยงดน้ำและอาหาร (NPO) เพื่อเตรียมพร้อมสำหรับการขูดมดลูก (Dilatation and Curettage)"
+                ],
+                ans: 1,
+                correct_exp: "ผู้ป่วย TOA และ PID มีการติดเชื้อในอุ้งเชิงกราน การจัดท่านอน Semi-Fowler's จะใช้แรงโน้มถ่วง (Gravity) ช่วยจำกัดบริเวณการอักเสบและระบายหนองให้อยู่ในอุ้งเชิงกรานตอนล่าง (Pelvic cavity) ป้องกันไม่ให้หนองแตกหรือกระจายขึ้นไปสู่ช่องท้องส่วนบน ซึ่งจะทำให้เกิดเยื่อบุช่องท้องอักเสบ (Peritonitis) ที่เป็นอันตรายถึงชีวิต",
+                wrong_exp: "ข้อ 2. การประคบอุ่นในภาวะอักเสบเฉียบพลันที่มีหนอง อาจทำให้ฝีหนองแตกได้ง่ายขึ้น <br>ข้อ 3. ยาแก้ปวดช่วยบรรเทาอาการ แต่ไม่ใช่การป้องกันภาวะแทรกซ้อนรุนแรง (Peritonitis) <br>ข้อ 4. การรักษาหลักคือ IV ATB ไม่ใช่การขูดมดลูก",
+                trick: "PID / TOA = นั่งกึ่งสูง (Semi-Fowler) สกัดหนองไม่ให้ลามขึ้นบน",
+                flip_trick: "หากโจทย์มีอาการ \"ปวดท้องเกร็งแข็งไปหมดทั้งท้อง (Board-like abdomen) และ Rebound tenderness\" แสดงว่าหนองแตกเกิด Peritonitis แล้ว พยาบาลต้องเตรียม NPO และ Set OR ด่วน!"
+            },
+            {
+                id: 3,
+                q: "ผู้ป่วยชายอายุ 60 ปี มาที่ห้องฉุกเฉินด้วยอาการปวดเค้นหน้าอกร้าวไปกรามซ้าย (Radiating pain to left jaw) เหงื่อแตก ตัวเย็น ตรวจคลื่นไฟฟ้าหัวใจ (EKG) 12 leads พบลักษณะ ST-segment elevation ที่ Lead V1 ถึง V4 ผลตรวจเลือดพบ Troponin I = 2.5 ng/mL (ค่าปกติ <0.04) จากข้อมูลเบื้องต้น ผู้ป่วยมีความเสี่ยงสูงที่จะเกิดภาวะแทรกซ้อนในข้อใด และพยาบาลควรประเมินสิ่งใดเป็นอันดับแรก?",
+                choices: [
+                    "ภาวะหัวใจเต้นผิดจังหวะชนิด Bradycardia; ประเมินอัตราการเต้นของหัวใจ",
+                    "ภาวะหัวใจห้องล่างซ้ายล้มเหลว (Left Ventricular Failure); ประเมินเสียงหายใจ (Lung sounds) เพื่อหาภาวะน้ำท่วมปอด",
+                    "ภาวะหัวใจห้องล่างขวาล้มเหลว (Right Ventricular Failure); ประเมินหลอดเลือดดำที่คอโป่งพอง (Jugular venous distention: JVD)",
+                    "ภาวะช็อกจากการเสียเลือด (Hypovolemic shock); ประเมินความดันโลหิตและปริมาณปัสสาวะ"
+                ],
+                ans: 2,
+                correct_exp: "การพบ ST elevation ที่ V1-V4 บ่งบอกถึงภาวะกล้ามเนื้อหัวใจตายเฉียบพลันบริเวณผนังด้านหน้า (Anteroseptal wall MI) ซึ่งเลี้ยงโดยหลอดเลือด Left Anterior Descending (LAD) หลอดเลือดนี้เลี้ยงหัวใจห้องล่างซ้าย (Left ventricle) เป็นหลัก หากเกิดความเสียหายบริเวณนี้ จะทำให้การบีบตัวของหัวใจซ้ายแย่ลง (Decreased Cardiac Output) เลือดคั่งค้างย้อนกลับไปที่ปอด เกิดภาวะน้ำท่วมปอด (Pulmonary edema) พยาบาลจึงต้องรีบฟังเสียงปอดหา Crepitation/Crackles",
+                wrong_exp: "ข้อ 1. Bradycardia มักพบใน Inferior wall MI (Lead II, III, aVF) มากกว่า <br>ข้อ 3. Right heart failure มักพบใน Right Ventricular MI ไม่ใช่ Anteroseptal <br>ข้อ 4. อาการนี้คือ Cardiogenic shock ไม่ใช่ Hypovolemic shock",
+                trick: "V1-V4 = หน้าพัง (Anterior) = ซ้ายล้ม (Left HF) = น้ำท่วมปอด (Crep)",
+                flip_trick: "หากโจทย์เปลี่ยน EKG เป็น \"ST elevation Lead II, III, aVF\" คำตอบจะเปลี่ยนเป็น \"ประเมิน Heart rate อย่างใกล้ชิด เพราะเสี่ยงต่อ Complete Heart Block และหลีกเลี่ยงการให้ยา NTG\""
+            },
+            {
+                id: 4,
+                q: "ผู้ป่วยชายอายุ 65 ปี มีประวัติภาวะหัวใจล้มเหลว (Heart Failure) มาตรวจด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) ไอมีเสมหะเป็นฟองสีชมพู (Frothy pink sputum) ฟังปอดพบ Fine crepitation ทั้งสองข้าง สัญญาณชีพ: BP 160/90 mmHg, HR 110 ครั้ง/นาที, SpO2 88% แพทย์สั่งให้ Furosemide (Lasix) 40 mg IV stat ตัวชี้วัด (Indicator) ใดที่ดีที่สุดที่แสดงว่าการพยาบาลและการรักษาด้วยยานี้ได้ผลดี?",
+                choices: [
+                    "ผู้ป่วยมีปัสสาวะออก 100 mL ใน 1 ชั่วโมง",
+                    "ระดับความดันโลหิตลดลงเหลือ 130/80 mmHg",
+                    "เสียง Crepitation ที่ปอดลดลง และ SpO2 เพิ่มขึ้นเป็น 95%",
+                    "ผู้ป่วยบอกว่าอาการไอมีเสมหะลดลงและนอนหลับได้ดีขึ้น"
+                ],
+                ans: 3,
+                correct_exp: "ผู้ป่วยรายนี้กำลังเกิดภาวะ Pulmonary edema (น้ำท่วมปอด) จาก Heart failure ซ้ายล้มเหลว (สังเกตจาก Orthopnea, เสมหะฟองสีชมพู, Crepitation) การให้ยาขับปัสสาวะ (Furosemide) มีเป้าหมายหลักเพื่อลด Preload และดึงน้ำออกจากปอด ดังนั้นตัวชี้วัดที่แม่นยำและแสดงถึงการรอดชีวิต/การหายใจที่ดีขึ้นโดยตรง คือ เสียงปอดที่ใสขึ้น (Crepitation ลดลง) และค่าการแลกเปลี่ยนก๊าซ (SpO2) ที่สูงขึ้น",
+                wrong_exp: "ข้อ 1. ปัสสาวะออกแสดงว่ายาออกฤทธิ์ที่ไต แต่ยังไม่การันตีว่าน้ำในปอดลดลงจนปลอดภัยแล้วหรือไม่ <br>ข้อ 2. BP ลดลงเป็นผลพลอยได้ แต่ไม่ใช่เป้าหมายหลักในภาวะน้ำท่วมปอด <br>ข้อ 4. เป็นข้อมูลแบบ Subjective (ความรู้สึกผู้ป่วย) ซึ่งสู้ข้อมูลแบบ Objective ในข้อ 3. ไม่ได้",
+                trick: "เป้าหมายหลักของ Lasix ในน้ำท่วมปอด คือ ปอดแห้ง (ไม่มี Crep) และ O2 ขึ้น",
+                flip_trick: "หากโจทย์ถาม \"การพยาบาลอันดับแรกก่อนฉีดยา\" คำตอบคือ \"จัดท่านอนศีรษะสูงห้อยขาข้างเตียง (High-Fowler's with legs dangling) เพื่อลด Venous return (Preload) กลับสู่หัวใจ\""
+            },
+            {
+                id: 5,
+                q: "ผู้ป่วยชายอายุ 70 ปี โรคปอดอุดกั้นเรื้อรัง (COPD) มีอาการหอบเหนื่อย ซึมลง ผลการตรวจวิเคราะห์ก๊าซในหลอดเลือดแดง (ABG) พบ pH 7.28, PaCO2 65 mmHg, PaO2 55 mmHg, HCO3- 32 mEq/L ข้อใดแปลผล ABG และเลือกการพยาบาลได้เหมาะสมที่สุด?",
+                choices: [
+                    "ภาวะกรดจากระบบหายใจระยะชดเชยบางส่วน (Partially compensated respiratory acidosis); พยาบาลควรดูแลให้ออกซิเจน 10 L/min via mask with bag ทันที",
+                    "ภาวะกรดจากระบบหายใจระยะชดเชยบางส่วน (Partially compensated respiratory acidosis); พยาบาลควรเตรียมอุปกรณ์ใส่ท่อช่วยหายใจ (Intubation) ตามแผนการรักษา",
+                    "ภาวะกรดจากระบบหายใจระยะชดเชยสมบูรณ์ (Fully compensated respiratory acidosis); พยาบาลควรสอนให้ผู้ป่วยหายใจแบบห่อปาก (Pursed-lip breathing)",
+                    "ภาวะด่างจากระบบเผาผลาญ (Metabolic alkalosis); พยาบาลควรดูแลทางเดินหายใจให้โล่งและประเมินระดับความรู้สึกตัว"
+                ],
+                ans: 2,
+                correct_exp: "การแปลผล ABG: pH 7.28 (< 7.35 = Acidosis), PaCO2 65 (> 45 = Respiratory Acidosis), HCO3- 32 (> 26 = Metabolic Alkalosis เพื่อชดเชย) เนื่องจาก pH ยังไม่กลับเข้าสู่ค่าปกติ (7.35-7.45) จึงเรียกว่า Partially compensated respiratory acidosis<br>การพยาบาล: ผู้ป่วย COPD มีภาวะคั่งของ CO2 รุนแรง (65 mmHg) จนเริ่มมีอาการ \"ซึมลง (CO2 narcosis)\" และ PaO2 ต่ำมาก (55 mmHg) บ่งบอกถึงภาวะ Respiratory failure การพยาบาลที่สำคัญคือการเตรียมใส่ท่อช่วยหายใจ (Intubation) และใช้เครื่องช่วยหายใจ",
+                wrong_exp: "ข้อ 1. แปลผลถูก แต่การให้ O2 High flow ในผู้ป่วย COPD จะไปกด Hypoxic drive ทำให้ผู้ป่วยหยุดหายใจได้ <br>ข้อ 3. แปลผลผิด (pH ยังไม่ปกติ) และผู้ป่วยซึมแล้ว สอนหายใจไม่ได้ผล <br>ข้อ 4. แปลผลผิด",
+                trick: "pH ตามใคร คนนั้นเป็นต้นเหตุ (pH ต่ำตาม CO2 สูง = ก๊าซไข่เน่าคั่งปอด) / COPD ซึมลง = คาร์บอนไดออกไซด์คั่งรุนแรง (CO2 Narcosis) -> เตรียมใส่ Tube เสมอ",
+                flip_trick: "ถ้าโจทย์เปลี่ยนเป็น: ผู้ป่วย COPD มาตรวจตามนัด อาการทรงตัว แต่ผล ABG พบ Fully compensated respiratory acidosis (pH ปกติ แต่ CO2 สูง และ HCO3 สูง) พยาบาลควรตั้งเป้าหมายการให้ออกซิเจนอย่างไร? คำตอบ: \"ให้ O2 ปริมาณน้อยๆ (Low flow) เช่น Cannula 1-3 LPM หรือ Venturi mask โดยตั้งเป้าหมายให้อยู่ที่ SpO2 88-92% ก็เพียงพอแล้ว\" ห้ามให้ O2 มากเกินไป เพราะจะไปกดศูนย์ควบคุมการหายใจ (Hypoxic drive) ทำให้ผู้ป่วยหยุดหายใจได้ครับ"
+            },
+            {
+                id: 6,
+                q: "ผู้ป่วยชายอายุ 45 ปี ได้รับการวินิจฉัยเป็นภาวะกลุ่มอาการหายใจลำบากเฉียบพลัน (ARDS) ใส่ท่อช่วยหายใจและเครื่องช่วยหายใจ (Ventilator) โหมด PCV, PEEP 12 cmH2O, FiO2 0.8 ต่อมาเครื่องช่วยหายใจร้องเตือน \"High Pressure Alarm\" พยาบาลประเมินพบผู้ป่วยกระสับกระส่าย หน้าอกขยายไม่เท่ากัน ฟังเสียงหายใจปอดขวาลดลงอย่างชัดเจน และ SpO2 ลดลงเหลือ 85% คลำพบหลอดลมคอเอียงไปทางซ้าย การพยาบาลอันดับแรกคือข้อใด?",
+                choices: [
+                    "รีบทำการดูดเสมหะ (Suction) ทันที เพราะเสมหะอาจอุดตันในท่อช่วยหายใจ",
+                    "ปลดเครื่องช่วยหายใจออกและบีบ Ambu bag ด้วย O2 100% พร้อมรายงานแพทย์ด่วน",
+                    "ปรับลดค่า PEEP ลงเหลือ 5 cmH2O เพื่อลดแรงดันในช่องอก",
+                    "ดูแลให้ยาคลายกล้ามเนื้อ (Muscle relaxant) ตามแผนการรักษาเพื่อต้านการต่อต้านเครื่องช่วยหายใจ (Fighting ventilator)"
+                ],
+                ans: 2,
+                correct_exp: "อาการหน้าอกขยายไม่เท่ากัน, เสียงหายใจลดลง 1 ข้าง, High pressure alarm, SpO2 Drop และที่สำคัญคือ \"หลอดลมคอเอียง (Tracheal deviation)\" เป็นสัญญาณอันตรายของภาวะ Tension Pneumothorax (ลมรั่วในช่องอกชนิดแรงดันสูง) ซึ่งเป็นภาวะแทรกซ้อน (Barotrauma) ที่พบบ่อยจากการใช้ PEEP สูงในผู้ป่วย ARDS การพยาบาลอันดับแรกเมื่อพบภาวะวิกฤตจากเครื่องช่วยหายใจคือ ถอดเครื่องออก บีบ Ambu bag ด้วย O2 100% (Manual ventilation) เพื่อประเมินความฝืดและรักษาออกซิเจนเบื้องต้น พร้อมตะโกนเรียกตามแพทย์ด่วนเพื่อเจาะระบายลม (Needle thoracostomy / ICD)",
+                wrong_exp: "ข้อ 1. High pressure เกิดจากเสมหะได้จริง แต่จากอาการ (หน้าอกไม่เท่า หลอดลมเอียง) ชี้ชัดไปที่ Pneumothorax การเสียเวลา Suction จะทำให้ผู้ป่วยช็อกและเสียชีวิต <br>ข้อ 3. พยาบาลไม่มีสิทธิ์ปรับตั้งค่า Ventilator เองโดยพลการในสถานการณ์นี้ <br>ข้อ 4. ยาคลายกล้ามเนื้อไม่ช่วยแก้ปัญหาลมรั่ว",
+                trick: "PEEP สูง + High Alarm + หน้าอกไม่เท่า + หลอดลมเอียง = ปอดแตก (Tension Pneumothorax) -> ปลดเครื่อง บีบ Ambu เรียกหมอเจาะอกด่วน!",
+                flip_trick: "ถ้าโจทย์เปลี่ยนเสียงเตือนเป็น: เครื่องช่วยหายใจร้องเตือน \"Low Pressure Alarm\" หรือ \"Low Minute Volume\" คำตอบ: อาการนี้ไม่ได้เกิดจากลมรั่วในปอด แต่เกิดจาก \"ระบบสายภายนอกมีปัญหา\" ทริคคือให้ \"ตรวจหาจุดหลุดหลวม (Disconnection) หรือรอยรั่วของสายเครื่องช่วยหายใจ\" ตั้งแต่ท่อที่ปากผู้ป่วยไล่ไปจนถึงตัวเครื่อง หากพบสายหลุดให้รีบต่อกลับทันที (Low = หลุด/หลวม/รั่ว, High = ตัน/ต้าน/แตก)"
+            },
+            {
+                id: 7,
+                q: "ผู้ป่วยหญิงอายุ 35 ปี วินิจฉัยเป็นโรคมะเร็งเม็ดเลือดขาว (Leukemia) ได้รับเคมีบำบัด ผลตรวจทางห้องปฏิบัติการวันนี้พบ Hb 8.0 g/dL, WBC 1,500 cell/mm³ (Absolute Neutrophil Count: ANC = 400 cell/mm³), Platelet 15,000 cell/mm³ ข้อใดเป็นการพยาบาลที่สำคัญที่สุดสำหรับผู้ป่วยรายนี้?",
+                choices: [
+                    "ดูแลให้เลือด (PRC) ตามแผนการรักษาเพื่อแก้ไขภาวะโลหิตจางอย่างเร่งด่วน",
+                    "จัดให้อยู่ในห้องแยก (Isolation room) และใช้แปรงสีฟันขนนุ่มพิเศษในการทำความสะอาดปาก",
+                    "แนะนำให้ญาติและผู้ป่วยสวมหน้ากากอนามัย และงดรับประทานผลไม้เปลือกบางและผักสด",
+                    "สังเกตจุดเลือดออกตามตัว (Petechiae) หลีกเลี่ยงการฉีดยาเข้ากล้ามเนื้อ (IM) และแยกของใช้ทุกชนิด"
+                ],
+                ans: 3,
+                correct_exp: "ผู้ป่วยรายนี้มีปัญหาทั้ง Anemia (Hb 8), Leukopenia/Neutropenia (ANC < 500 = เสี่ยงติดเชื้อรุนแรงมาก) และ Thrombocytopenia (Plt 15,000 = เสี่ยงเลือดออกรุนแรง) แต่ภาวะที่คุกคามชีวิตที่สุดและป้องกันได้ด้วยการพยาบาลคือ การติดเชื้อรุนแรง (Severe neutropenia) การงดผลไม้เปลือกบาง/ผักสด (Neutropenic diet) และสวมหน้ากากอนามัย เป็นการป้องกันการติดเชื้อจากสิ่งแวดล้อมและอาหาร (Opportunistic infection) ซึ่งเป็น First priority ในผู้ป่วยมะเร็งเม็ดเลือดขาวที่กดไขกระดูก",
+                wrong_exp: "ข้อ 1. Hb 8 ถือว่าต่ำแต่ยังไม่ถึงขั้นวิกฤตอันดับ 1 <br>ข้อ 2. แปรงขนนุ่มช่วยเรื่องเกล็ดเลือดต่ำ แต่ในภาวะ ANC < 500 ควร \"งด\" การแปรงฟันไปเลยและใช้ไม้พันสำลี (Cotton swab) ชุบน้ำเกลือหรือน้ำยาบ้วนปากแทน เพื่อป้องกันเหงือกเลือดออกและติดเชื้อ <br>ข้อ 4. หลีกเลี่ยง IM ถูกต้องสำหรับเกล็ดเลือดต่ำ แต่การแยกของใช้ทุกชนิดอาจไม่จำเป็นเท่าการจัดการอาหารสดและการใส่หน้ากาก",
+                trick: "ANC < 500 = ภูมิคุ้มกันศูนย์ = งดของดิบ ผักสด ผลไม้เปลือกบาง ดอกไม้สด (Neutropenic precaution) สำคัญกว่าเลือดออก!",
+                flip_trick: "ถ้าโจทย์ถามเจาะจงไปที่เกล็ดเลือด: ผู้ป่วยมีค่า Platelet < 20,000 cell/mm³ การพยาบาลใดสำคัญที่สุด? คำตอบ: ให้เน้นเรื่อง \"Bleeding Precautions (การป้องกันเลือดออก)\" เช่น ห้ามฉีดยาเข้ากล้ามเนื้อ (IM), ใช้มีดโกนหนวดไฟฟ้าแทนมีดโกนธรรมดา, ห้ามสั่งน้ำมูกแรงๆ, ให้ยาระบายเพื่อป้องกันการเบ่งถ่าย, และหลีกเลี่ยงยา Aspirin หรือ NSAIDs อย่างเด็ดขาด"
+            },
+            {
+                id: 8,
+                q: "ผู้ป่วยหญิงอายุ 60 ปี หลังผ่าตัดเปลี่ยนข้อเข่า (Knee replacement) 3 วัน มีอาการปวด บวม แดง ร้อน ที่น่องซ้าย (Calf pain) พยาบาลประเมินพบ Homan's sign ให้ผลบวก (Positive) แพทย์สงสัยภาวะหลอดเลือดดำลึกอุดตัน (Deep Vein Thrombosis: DVT) ข้อใดคือการพยาบาลที่ ห้ามทำ (Contraindication) ในผู้ป่วยรายนี้โดยเด็ดขาด?",
+                choices: [
+                    "ให้ผู้ป่วยนอนบนเตียง (Bed rest) และยกขาข้างซ้ายสูงกว่าระดับหัวใจ",
+                    "บีบนวดคลึงบริเวณน่องข้างซ้ายเบาๆ เพื่อลดอาการปวดและกระตุ้นการไหลเวียน",
+                    "วัดเส้นรอบวงน่อง (Calf circumference) ทั้งสองข้างเปรียบเทียบกันทุกวัน",
+                    "ดูแลให้ได้รับยาต้านการแข็งตัวของเลือด (Anticoagulant) ตามแผนการรักษา"
+                ],
+                ans: 2,
+                correct_exp: "อาการน่องบวมแดงและ Homan's sign positive เป็นอาการแสดงของ DVT สิ่งที่ ห้ามทำเด็ดขาด คือ การบีบนวดคลึงบริเวณน่อง เพราะจะทำให้ลิ่มเลือด (Thrombus) ที่เกาะอยู่ที่ผนังหลอดเลือดหลุดลอยไปตามกระแสเลือด (กลายเป็น Embolus) และเดินทางไปอุดตันที่ขั้วปอด กลายเป็นภาวะวิกฤตคือ Pulmonary Embolism (PE) ซึ่งทำให้เสียชีวิตฉับพลันได้",
+                wrong_exp: "ข้อ 1. การนอนพักและยกขาสูง ช่วยให้เลือดไหลกลับหัวใจได้ดีขึ้น ลดบวม (ทำได้) <br>ข้อ 3. การวัดรอบน่องเป็นการประเมินความก้าวหน้าของโรค (ทำได้) <br>ข้อ 4. เป็นการรักษามาตรฐาน (ทำได้)",
+                trick: "น่องบวมแดง Homan บวก = ห้ามนวด ห้ามเดิน ยกขาสูง (เดี๋ยวลิ่มเลือดหลุดเข้าปอด!)",
+                flip_trick: "ถ้าโจทย์มีสถานการณ์แทรกซ้อน: ผู้ป่วย DVT ที่นอนพักบนเตียง จู่ๆ บ่นว่า \"เจ็บหน้าอกแปลบๆ หายใจหอบเหนื่อยรุนแรงกะทันหัน ไอมีเลือดปน (Hemoptysis)\" คำตอบ: ให้ตระหนักทันทีว่าลิ่มเลือดจากขามันหลุดไปอุดกั้นที่ปอดแล้ว เกิดภาวะ Pulmonary Embolism (PE) การพยาบาลอันดับแรกคือ \"จัดท่านอนศีรษะสูง (High Fowler's) ให้ออกซิเจน High flow ทันที และรายงานแพทย์ด่วน\" ห้ามให้ผู้ป่วยลุกจากเตียงเด็ดขาด"
+            },
+            {
+                id: 9,
+                q: "ผู้ป่วยชายอายุ 55 ปี เป็นมะเร็งกล่องเสียง (CA Larynx) ได้รับการผ่าตัดตัดกล่องเสียงออกทั้งหมด (Total Laryngectomy) กลับมาที่หอผู้ป่วยในวันแรก ผู้ป่วยหายใจมีเสียงครืดคราด (Gurgling sound) อัตราการหายใจ 24 ครั้ง/นาที SpO2 92% การพยาบาลเพื่อดูแลทางเดินหายใจที่เหมาะสมที่สุดในระยะนี้คือข้อใด?",
+                choices: [
+                    "กระตุ้นให้ผู้ป่วยไอแรงๆ อย่างมีประสิทธิภาพ (Effective cough) เพื่อขับเสมหะออกด้วยตนเอง",
+                    "ดูดเสมหะผ่านทางท่อเจาะคอ (Tracheostomy tube) อย่างนุ่มนวล โดยใช้หลักปราศจากเชื้ออย่างเคร่งครัด",
+                    "ดูดเสมหะทางปากและจมูกเป็นหลัก เนื่องจากเพิ่งผ่าตัดกล่องเสียงมาใหม่ๆ ห้ามยุ่งกับบริเวณคอ",
+                    "จัดท่าให้ผู้ป่วยนอนราบศีรษะต่ำ (Trendelenburg) เพื่อให้เสมหะไหลออกมาตามแรงโน้มถ่วง"
+                ],
+                ans: 2,
+                correct_exp: "ผู้ป่วยผ่าตัด Total Laryngectomy จะถูกตัดทางเชื่อมต่อระหว่างคอหอยกับหลอดลมออกไปอย่างถาวร ทำให้ผู้ป่วยหายใจและขับเสมหะผ่านทางรูเจาะคอ (Stoma/Tracheostomy) เท่านั้น วันแรกหลังผ่าตัดจะมีสารคัดหลั่งและเลือดออกมาก (เสียงครืดคราด) พยาบาลต้องทำการดูดเสมหะ (Suction) ผ่านทางท่อที่เจาะคอเพื่อเคลียร์ทางเดินหายใจ โดยต้องทำด้วยเทคนิคปราศจากเชื้ออย่างเคร่งครัด",
+                wrong_exp: "ข้อ 1. วันแรกแผลผ่าตัดยังสด การไอแรงๆ อาจทำให้ไหมหลุดหรือเลือดออกได้ (Bleeding/Dehiscence) <br>ข้อ 3. ผิดหลักสรีรวิทยาใหม่ของผู้ป่วย เพราะทางเดินหายใจไม่ได้ต่อกับจมูกและปากแล้ว ดูดไปก็ไม่เจอเสมหะจากปอด <br>ข้อ 4. ควรให้นอนศีรษะสูง 30-45 องศา (Semi-Fowler) เพื่อลดบวมและให้หายใจสะดวก",
+                trick: "Total Laryngectomy = จมูก/ปาก โดนตัดขาดจากปอด หายใจและดูดเสมหะทางรูคอ (Stoma) เท่านั้นตลอดชีวิต!",
+                flip_trick: "ถ้าโจทย์ถามเรื่องการสื่อสาร: การพยาบาลเพื่อส่งเสริมการสื่อสารในระยะ 1-2 วันแรกหลังผ่าตัด Total Laryngectomy คือข้อใด? คำตอบ: ผู้ป่วยจะไม่มีกล่องเสียงให้เปล่งเสียงได้อีกแล้ว (พูดไม่ได้) พยาบาลต้อง \"เตรียมกระดานไวท์บอร์ด กระดาษปากกา หรือกระดานรูปภาพ (Picture board)\" ไว้ให้ผู้ป่วยเขียนหรือชี้สื่อสาร ห้ามใช้คำถามปลายเปิดที่ต้องให้ผู้ป่วยพยายามเปล่งเสียงตอบ และต้องอธิบายให้ญาติเข้าใจว่าผู้ป่วยไม่ได้หูหนวก สามารถพูดคุยกับผู้ป่วยด้วยระดับเสียงปกติได้เลย"
+            },
+            {
+                id: 10,
+                q: "ผู้ป่วยชายอายุ 40 ปี ประสบอุบัติเหตุรถจักรยานยนต์ มีเลือดออกในสมอง (Cerebral hemorrhage) แรกรับประเมิน Glasgow Coma Scale (GCS) ได้ E4V5M6 สังเกตอาการในเวรดึกพบว่า ผู้ป่วยซึมลง ปลุกตื่นยาก (Stupor) รูม่านตาข้างขวาขยาย 4 mm ตอบสนองต่อแสงช้า (Sluggish) สัญญาณชีพ: BP 180/70 mmHg, HR 55 ครั้ง/นาที, RR 12 ครั้ง/นาที และหายใจไม่สม่ำเสมอ ข้อใดคือการพยาบาลที่สำคัญที่สุดในขณะนี้เพื่อลดภาวะความดันในกะโหลกศีรษะสูง (IICP)?",
+                choices: [
+                    "จัดให้นอนราบ ไม่หนุนหมอน เพื่อให้เลือดไปเลี้ยงสมองได้เต็มที่",
+                    "จัดให้นอนศีรษะสูง 30 องศา (Elevate HOB 30°) จัดศีรษะให้อยู่ในแนวตรง (Midline) และรายงานแพทย์",
+                    "ดูดเสมหะให้ลึกและนานครั้งละ 30 วินาที เพื่อกระตุ้นให้ผู้ป่วยตื่นและล้างทางเดินหายใจ",
+                    "สอนให้ผู้ป่วยเบ่งลมหายใจ (Valsalva maneuver) เพื่อกระตุ้นระบบประสาทพาราซิมพาเทติก"
+                ],
+                ans: 2,
+                correct_exp: "อาการซึมลง, รูม่านตาขยายข้างเดียว และสัญญาณชีพแบบ Cushing's triad (ความดันโลหิตตัวบนสูงปรี๊ด/Pulse pressure กว้าง [180-70 = 110], หัวใจเต้นช้า [HR 55], หายใจผิดปกติ [RR 12]) เป็นอาการชัดเจนของ ภาวะความดันในกะโหลกศีรษะสูง (IICP) ที่รุนแรงจนสมองเริ่มเคลื่อน (Herniation) การพยาบาลที่ช่วยลด IICP ได้ดีและเร็วที่สุดคือ จัดท่าศีรษะสูง 30 องศา และให้คอตรง (Midline) เพื่อให้เลือดดำจากสมอง (Venous return) ไหลกลับสู่หัวใจได้ดีที่สุด ป้องกันสมองบวมเพิ่ม และต้องรีบรายงานแพทย์ด่วน",
+                wrong_exp: "ข้อ 1. การนอนราบจะทำให้เลือดคั่งในสมอง ICP แย่ลง <br>ข้อ 3. การ Suction นานเกิน 10-15 วินาที จะทำให้เกิด Hypoxia และกระตุ้นให้ IICP พุ่งสูงขึ้นปรี๊ด (ห้ามทำเด็ดขาด) <br>ข้อ 4. การเบ่ง (Valsalva) เพิ่มแรงดันในช่องอกและช่องท้อง ส่งผลให้ IICP พุ่งสูงขึ้น (ข้อห้ามเด็ดขาด)",
+                trick: "IICP = หัวสูง 30 คอตรง / ห้ามเบ่ง ห้ามพับคอ ห้าม Suction นาน / จำอาการ Cushing: ความดันกว้าง ชีพจรช้า หายใจแปลก",
+                flip_trick: "ถ้าโจทย์ถาม \"การตรวจทางห้องปฏิบัติการ(Lab) ใดที่ต้องคุมให้ดีในผู้ป่วย IICP\" คำตอบคือ \"ABG โดยต้องคุม PaCO2 ให้อยู่ระหว่าง 35-45 mmHg ห้ามให้คั่งเด็ดขาด เพราะ CO2 ที่คั่งจะทำให้หลอดเลือดสมองขยายตัว สมองจะบวมขึ้นไปอีก\""
+            },
+            {
+                id: 11,
+                q: "ผู้ป่วยชายอายุ 25 ปี ประสบอุบัติเหตุขาขวาท่อนล่างหักแบบปิด (Closed fracture of Tibia and Fibula) ได้รับการใส่เฝือกยาว (Long leg cast) หลังใส่เฝือกไปแล้ว 4 ชั่วโมง ผู้ป่วยบ่นปวดขาขวามากอย่างรุนแรง (Pain out of proportion) พยาบาลฉีดยา Morphine ให้ตามแผนการรักษาแต่ผู้ป่วยบอกว่าอาการปวดไม่ทุเลาลงเลย ประเมินพบปลายเท้าขวามีอาการชา (Paresthesia) คลำชีพจรที่หลังเท้า (Dorsalis pedis pulse) ได้เบามาก การพยาบาลอันดับแรก (First priority) ที่เหมาะสมที่สุดคือข้อใด?",
+                choices: [
+                    "ยกขาขวาให้สูงกว่าระดับหัวใจ (Elevate extremity) และประคบเย็นเพื่อลดบวม",
+                    "รายงานแพทย์ทันทีเพื่อพิจารณาผ่าเฝือกออก (Bivalve cast) หรือผ่าตัดลดแรงดัน",
+                    "สอนเทคนิคการผ่อนคลาย (Relaxation technique) และดูแลให้ยาแก้ปวดชนิดรับประทานเพิ่ม",
+                    "ถอดเฝือกออกด้วยตนเองทันทีเพื่อรักษาเนื้อเยื่อไม่ให้ขาดเลือด (Ischemia)"
+                ],
+                ans: 2,
+                correct_exp: "อาการปวดรุนแรงที่ยาแก้ปวดเอาไม่อยู่ (Pain), ชา (Paresthesia), และชีพจรเบา (Pulselessness/Pallor) เป็นอาการแสดงคลาสสิกของ ภาวะแรงดันในช่องกล้ามเนื้อสูง (Compartment Syndrome) ซึ่งเป็นภาวะฉุกเฉินทางออร์โธปิดิกส์ หากปล่อยไว้อาจต้องตัดขา (Amputation) พยาบาลไม่สามารถถอดเฝือกเองได้ แต่ต้อง รายงานแพทย์ทันที เพื่อให้แพทย์มาตัดเฝือกออกครึ่งหนึ่ง (Bivalve) หรือทำ Fasciotomy",
+                wrong_exp: "ข้อ 1. ในภาวะ Compartment syndrome ห้ามยกขาสูงกว่าหัวใจ เด็ดขาด เพราะจะยิ่งทำให้เลือดแดงไปเลี้ยงปลายทางได้ยากขึ้น (เนื้อเยื่อขาดเลือดเร็วขึ้น) <br>ข้อ 3. ผิดหลักการจัดการภาวะฉุกเฉิน <br>ข้อ 4. พยาบาลไม่มีขอบเขตวิชาชีพ (Scope of practice) ในการถอดเฝือกออกเองทั้งหมดโดยพลการ",
+                trick: "ปวดทะลุมิติ (ยาเอาไม่อยู่) + ชา + ขยับนิ้วไม่ได้ = Compartment Syndrome -> ห้ามยกสูง ห้ามประคบเย็น (หลอดเลือดจะหดตัว) โทรตามหมอผ่าเฝือกด่วน!",
+                flip_trick: "หากโจทย์ถามถึง \"อาการแสดงแรกสุด (Earliest sign)\" ของ Compartment syndrome คำตอบคือ \"ปวดเมื่อยืดกล้ามเนื้อแบบติดประสาท (Pain with passive stretch)\" ส่วนคลำชีพจรไม่ได้ (Pulselessness) เป็นอาการรุนแรงระยะท้ายแล้ว"
+            },
+            {
+                id: 12,
+                q: "ผู้ป่วยหญิงอายุ 45 ปี ได้รับการวินิจฉัยเป็นโรคน้ำในหูชั้นในไม่เท่ากัน (Meniere's disease) มาโรงพยาบาลด้วยอาการเวียนศีรษะบ้านหมุนอย่างรุนแรง (Severe vertigo) คลื่นไส้อาเจียน และมีเสียงวิ้งๆ ในหู (Tinnitus) การพยาบาลที่สำคัญที่สุดในระยะกำเริบเฉียบพลัน (Acute attack) คือข้อใด?",
+                choices: [
+                    "กระตุ้นให้ผู้ป่วยลุกเดินบ่อยๆ เพื่อให้ระบบสมดุลร่างกาย (Vestibular system) เกิดความเคยชิน",
+                    "จัดให้นอนพักบนเตียงในห้องที่เงียบ แสงสว่างเพียงพอ เพื่อให้มองเห็นสิ่งแวดล้อมชัดเจน",
+                    "จัดให้อยู่ในห้องที่มืดและเงียบ งดการเคลื่อนไหวศีรษะอย่างรวดเร็ว และยกไม้กั้นเตียงขึ้น",
+                    "ดูแลให้สารน้ำทางหลอดเลือดดำและแนะนำให้ดื่มน้ำมากๆ เพื่อเจือจางน้ำในหูชั้นใน"
+                ],
+                ans: 3,
+                correct_exp: "ในระยะกำเริบ ผู้ป่วยจะไวต่อสิ่งเร้ามาก (แสง เสียง การเคลื่อนไหว) การพยาบาลที่สำคัญที่สุดคือการ ลดสิ่งเร้า (Decrease stimuli) โดยให้อยู่ในห้องมืด เงียบ และจำกัดการเคลื่อนไหวศีรษะเพื่อลดอาการบ้านหมุนและอาเจียน ที่สำคัญต้องป้องกันอุบัติเหตุจากการพลัดตกหกล้มโดยการยกไม้กั้นเตียงเสมอ",
+                wrong_exp: "ข้อ 1. การลุกเดินตอนบ้านหมุนรุนแรงเสี่ยงล้มหัวฟาดพื้นรุนแรง <br>ข้อ 2. แสงสว่างจ้าจะเป็นตัวกระตุ้น (Trigger) ให้อาการแย่ลง <br>ข้อ 4. ผู้ป่วยกลุ่มนี้ต้อง จำกัดโซเดียม (Low sodium diet) และควบคุมปริมาณน้ำ ไม่ใช่ให้ดื่มน้ำมากๆ เพราะจะยิ่งทำให้น้ำคั่งในหูชั้นใน (Endolymphatic hydrops)",
+                trick: "Meniere = น้ำคั่งในหู = บ้านหมุนติ้ว -> ปิดไฟ งดเสียง นอนนิ่งๆ คุมเค็ม (Low Na)",
+                flip_trick: "ถ้าโจทย์มาเป็นสถานการณ์ยาวๆ ให้จำ \"Triad symptoms (อาการ 3 ทหารเสือ)\" ของ Meniere's disease ไว้ คำตอบ: บ้านหมุนรุนแรง (Vertigo) + เสียงวิ้งๆ ในหู (Tinnitus) + การได้ยินลดลง (Sensorineural hearing loss) ถ้าโจทย์มาครบ 3 อาการนี้ ฟันธงได้เลยว่าเป็น Meniere"
+            },
+            {
+                id: 13,
+                q: "ผู้ป่วยชายอายุ 60 ปี มาที่ห้องฉุกเฉินด้วยอาการปวดตาขวาอย่างรุนแรงเฉียบพลัน ตามัวลงทันที มองเห็นแสงสีรุ้งรอบดวงไฟ (Halos around lights) ตรวจตาพบตาขาวมีเลือดคั่ง (Conjunctival injection) กระจกตาขุ่น (Corneal edema) รูม่านตาขยายค้าง แพทย์วินิจฉัยเป็น ต้อหินมุมปิดเฉียบพลัน (Acute angle-closure glaucoma) ข้อใดคือเป้าหมายหลักในการให้ยา Pilocarpine 2% eye drops แก่ผู้ป่วยรายนี้?",
+                choices: [
+                    "เพื่อลดการสร้างน้ำหล่อเลี้ยงลูกตา (Aqueous humor) จาก Ciliary body",
+                    "เพื่อขยายรูม่านตา (Mydriasis) ให้แพทย์สามารถส่องตรวจจอประสาทตาได้ชัดเจน",
+                    "เพื่อให้รูม่านตาหดตัว (Miosis) ดึงม่านตาออกจากมุมตา ช่วยให้ระบายน้ำหล่อเลี้ยงลูกตาได้ดีขึ้น",
+                    "เพื่อลดการติดเชื้อแบคทีเรียที่ทำให้เกิดการอักเสบของเยื่อบุตาขาว"
+                ],
+                ans: 3,
+                correct_exp: "Pilocarpine เป็นยาหยอดตากลุ่ม Miotic agent มีฤทธิ์ทำให้ รูม่านตาหดตัว (Miosis) เมื่อรูม่านตาหด มันจะดึงรั้งม่านตา (Iris) ที่ไปอุดตันมุมตา (Angle) ให้เปิดออก ทำให้น้ำในลูกตา (Aqueous humor) สามารถไหลระบายออกทาง Schlemm's canal ได้ ทำให้ความดันลูกตา (IOP) ลดลงอย่างรวดเร็ว ป้องกันตาบอดถาวร",
+                wrong_exp: "ข้อ 1. เป็นกลไกของยากลุ่ม Beta-blockers (เช่น Timolol) ไม่ใช่ Pilocarpine <br>ข้อ 2. การขยายรูม่านตา (Mydriasis) เป็น ข้อห้ามเด็ดขาด (Contraindication) ในต้อหินมุมปิด เพราะจะยิ่งไปปิดทางระบายน้ำ <br>ข้อ 4. ไม่ใช่ยาปฏิชีวนะ",
+                trick: "ต้อหินมุมปิด (IOP พุ่ง) = ห้ามหยอดยาขยายม่านตาเด็ดขาด! / ต้องใช้ Pilocarpine ให้ม่านตาหด (Miosis) เพื่อเปิดท่อระบายน้ำ",
+                flip_trick: "หากโจทย์ถามถึงยาที่ให้ทางหลอดเลือดดำ (IV) เพื่อลดความดันตาอย่างฉับพลัน คำตอบคือ \"Mannitol (Osmotic diuretic)\" ซึ่งเป็นยาขับปัสสาวะที่ดึงน้ำออกจากลูกตาเข้าสู่กระแสเลือด"
+            },
+            {
+                id: 14,
+                q: "ผู้ป่วยชายอายุ 55 ปี ประวัติรับประทานยากลุ่ม NSAIDs ติดต่อกันมา 1 เดือน ญาตินำส่งโรงพยาบาลด้วยอาการอาเจียนเป็นเลือดสีดำคล้ำ (Coffee-ground emesis) 2 ครั้ง ถ่ายดำ (Melena) หน้ามืด สัญญาณชีพ: BP 80/50 mmHg, HR 130 ครั้ง/นาที (เบาเร็ว), RR 24 ครั้ง/นาที, SpO2 95% ผู้ป่วยซึมลง กระสับกระส่าย การพยาบาลอันดับแรกที่ต้องรีบปฏิบัติคือข้อใด?",
+                choices: [
+                    "รีบใส่สายยางทางจมูกถึงกระเพาะอาหาร (NG tube) เพื่อทำการล้างกระเพาะ (Gastric lavage) ด้วยน้ำเกลือเย็น",
+                    "เตรียมอุปกรณ์และผู้ป่วยเพื่อส่งทำส่องกล้องทางเดินอาหารส่วนบน (Esophagogastroduodenoscopy: EGD) ด่วน",
+                    "เปิดเส้นเลือดขนาดใหญ่ (Large-bore IV catheter เบอร์ 18) 2 เส้น และให้สารน้ำ 0.9% NSS แบบปล่อยไหลเร็ว (Free flow)",
+                    "ดูแลให้ยา Omeprazole ทางหลอดเลือดดำ (IV) เพื่อลดกรดและหยุดเลือดในกระเพาะอาหาร"
+                ],
+                ans: 3,
+                correct_exp: "อาการอาเจียนและถ่ายดำ บ่งบอกถึง Upper GI Bleeding (UGIB) และสัญญาณชีพที่ BP Drop (80/50) ร่วมกับ Tachycardia (HR 130) ชี้ชัดว่าผู้ป่วยเข้าสู่ภาวะ Hypovolemic Shock จากการเสียเลือด ในหลักการช่วยชีวิต (Resuscitation) ต้องแก้ไขเรื่องระบบไหลเวียน (Circulation - C) ทันที โดยการเปิดเส้นขนาดใหญ่ 2 เส้น เพื่อโหลดสารน้ำประเมินและทดแทนปริมาตรเลือดที่เสียไป ก่อนที่อวัยวะสำคัญจะขาดเลือด (Organ failure)",
+                wrong_exp: "ข้อ 1, 2, และ 4 เป็นขั้นตอนที่ถูกต้องและต้องทำในผู้ป่วย UGIB แต่ ไม่ใช่อันดับแรก (Not priority) เมื่อผู้ป่วยกำลังอยู่ในภาวะช็อก การรักษาสัญญาณชีพด้วยสารน้ำ (Fluid resuscitation) ต้องมาก่อนหัตถการอื่นๆ",
+                trick: "ขี้ดำ อ้วกดำ ความดันตก (UGIB + Shock) = โหลดน้ำ โหลดเลือดมาก่อน (C - Circulation สำคัญสุด) ค่อยไปล้วงล้างหรือส่องกล้องทีหลัง",
+                flip_trick: "หากโจทย์ไม่ได้มาด้วยประวัติกินยาแก้ปวด (NSAIDs) แต่มาด้วย \"ประวัติ ดื่มสุราหนัก เป็นตับแข็ง (Cirrhosis) และอาเจียนเป็นเลือดแดงสดพุ่งพรวด (Hematemesis)\" คำตอบ: ให้สงสัยภาวะหลอดเลือดดำหลอดอาหารแตก (Esophageal Varices Rupture) นอกจากการโหลดน้ำแล้ว ข้อสอบมักจะถามถึงการใส่สาย Sengstaken-Blakemore tube (SB tube) พยาบาลต้องเตรียมกรรไกรไว้ข้างเตียงเสมอ! (เผื่อลูกโป่งเลื่อนหลุดไปอุดกั้นหลอดลม จะได้ตัดสายปล่อยลมได้ทันที)"
+            },
+            {
+                id: 15,
+                q: "ผู้ป่วยหญิงอายุ 20 ปี มาตรวจด้วยอาการปวดท้องรอบสะดือแล้วย้ายมาปวดรุนแรงที่ท้องน้อยขวา (Right lower quadrant) มีไข้ต่ำๆ แพทย์สงสัยไส้ติ่งอักเสบ (Appendicitis) ขณะรอผลเลือด ผู้ป่วยบอกพยาบาลว่า \"หนูรู้สึกปวดน้อยลงแล้ว โล่งท้องจังเลยค่ะ\" แต่หลังจากนั้น 2 ชั่วโมง ผู้ป่วยกลับมามีไข้สูง 39.5°C ปวดเกร็งไปทั่วทั้งท้อง (Generalized abdominal pain) และคลำพบหน้าท้องแข็งเกร็ง (Board-like abdomen) ข้อใดคือการประเมินและการจัดการที่เหมาะสมที่สุด?",
+                choices: [
+                    "ผู้ป่วยมีภาวะลำไส้อุดตัน (GI obstruction); พยาบาลควรสวนอุจจาระ (Enema) เพื่อระบายสิ่งอุดตัน",
+                    "ไส้ติ่งของผู้ป่วยแตกและเกิดเยื่อบุช่องท้องอักเสบ (Peritonitis); พยาบาลต้องให้งดน้ำงดอาหาร (NPO) และเตรียมตัวส่งห้องผ่าตัดด่วน",
+                    "เป็นอาการปกติของการดำเนินโรคไส้ติ่งอักเสบ พยาบาลควรประคบอุ่นที่ท้องน้อยเพื่อลดการเกร็งของกล้ามเนื้อ",
+                    "ผู้ป่วยมีภาวะกระเพาะอาหารทะลุ (Peptic ulcer perforation); พยาบาลควรให้ดื่มน้ำยาลดกรดเคลือบกระเพาะทันที"
+                ],
+                ans: 2,
+                correct_exp: "อาการปวดท้องขวาล่างแล้วจู่ๆ อาการปวดหายไปชั่วขณะ เป็นสัญญาณอันตรายที่เตือนว่า ไส้ติ่งแตก (Ruptured appendix) ทำให้แรงดันในไส้ติ่งลดลงผู้ป่วยจึงรู้สึกหายปวด แต่หลังจากนั้นเชื้อโรคและหนองจะกระจายไปทั่วช่องท้อง ทำให้เกิด เยื่อบุช่องท้องอักเสบ (Peritonitis) ซึ่งมีอาการคลาสสิกคือ ไข้สูง หน้าท้องแข็งเกร็งเป็นดาน (Board-like/Rigid abdomen) และ Rebound tenderness พยาบาลต้องเตรียมผู้ป่วยผ่าตัดด่วน (Set OR) และสั่ง NPO ทันที",
+                wrong_exp: "ข้อ 1. สวนอุจจาระในผู้ป่วยสงสัยไส้ติ่งอักเสบเป็น ข้อห้ามเด็ดขาด เพราะลำไส้ที่บีบตัวจะทำให้ไส้ติ่งแตก <br>ข้อ 3. การประคบอุ่นที่หน้าท้องก็เป็น ข้อห้ามเด็ดขาด เช่นกัน เพราะความร้อนจะทำให้เส้นเลือดขยายตัว หนองขยายตัวและแตกได้ง่ายขึ้น <br>ข้อ 4. อาการเริ่มต้นคือปวดท้องน้อยขวา (McBurney's point) เข้าได้กับไส้ติ่งมากกว่ากระเพาะอาหาร",
+                trick: "ปวดท้องน้อยขวา ห้ามสวน ห้ามประคบอุ่น ห้ามให้ยาแก้ปวด (บังอาการ) / จู่ๆ หายปวด = ไส้ติ่งแตก / ท้องแข็งกระดาน = Peritonitis -> NPO ส่งผ่าตัด!",
+                flip_trick: "ผู้ป่วยไส้ติ่งอักเสบร้องปวดท้องมาก ญาติขอร้องให้พยาบาลฉีดยาแก้ปวด พยาบาลควรตอบอย่างไร? คำตอบ: \"ไม่สามารถให้ยาแก้ปวดกลุ่มโอปิออยด์ (เช่น Morphine) ได้ในขณะนี้ เพราะยาจะไป บดบังอาการแสดง (Masking sign) ทำให้แพทย์ประเมินไม่ได้ว่าไส้ติ่งแตกหรือยัง\" (จนกว่าแพทย์จะวินิจฉัยเสร็จและสั่งแผนการรักษา)"
+            },
+            {
+                id: 16,
+                q: "ผู้ป่วยชายอายุ 65 ปี ได้รับการผ่าตัดลำไส้ใหญ่ส่วนปลายออกเนื่องจากมะเร็งลำไส้ตรง (CA Rectum) และเปิดทวารเทียมทางหน้าท้อง (Permanent Colostomy) หลังผ่าตัดวันที่ 2 พยาบาลประเมินลักษณะของลำไส้ที่นำมาเปิดบริเวณหน้าท้อง (Stoma) พบว่ามีสีม่วงคล้ำค่อนข้างดำ (Dark purple/Black) และบวมเล็กน้อย ขอบแห้ง ข้อใดคือการแปลผลที่ถูกต้องและการพยาบาลที่เหมาะสม?",
+                choices: [
+                    "เป็นภาวะปกติหลังผ่าตัดใหม่ๆ (Normal post-op finding); พยาบาลควรทำความสะอาดด้วย Normal saline และสังเกตอาการต่อ",
+                    "เป็นภาวะเลือดออกใต้ผิวหนังบริเวณ Stoma; พยาบาลควรใช้ผ้าก๊อซเย็นประคบเพื่อหยุดเลือด",
+                    "เป็นภาวะลำไส้ขาดเลือดไปเลี้ยง (Ischemia/Necrosis); พยาบาลต้องรายงานศัลยแพทย์ทันทีเพื่อทำการแก้ไข",
+                    "เป็นภาวะติดเชื้อที่รุนแรง (Severe infection); พยาบาลควรเก็บสิ่งคัดหลั่งไปเพาะเชื้อ (Swab culture) และเริ่มให้ยาปฏิชีวนะ"
+                ],
+                ans: 3,
+                correct_exp: "ลักษณะของ Stoma ที่ดีและมีเลือดไปเลี้ยงปกติ (Viable) จะต้องมีสีแดงอมชมพูและชุ่มชื้น (Pink/Red and moist) คล้ายกระพุ้งแก้ม หาก Stoma เปลี่ยนเป็น สีม่วงคล้ำ ดำ เทา หรือซีดขาว บ่งบอกถึงภาวะเนื้อเยื่อขาดเลือด (Ischemia) หรือเนื้อตาย (Necrosis) ซึ่งเป็นภาวะแทรกซ้อนที่รุนแรงมากหลังผ่าตัด พยาบาลต้อง รายงานแพทย์ทันที (Priority action) เพื่อพิจารณาผ่าตัดแก้ไขก่อนที่ลำไส้จะเน่าตายทั้งเส้น",
+                wrong_exp: "ข้อ 1. ไม่ใช่ภาวะปกติหลังผ่าตัด (หลังผ่าอาจจะบวมแดงได้ มีเลือดซึมเล็กน้อยได้ แต่ห้ามดำ/ม่วง) <br>ข้อ 2. การประคบเย็นยิ่งทำให้เส้นเลือดหดตัว ขาดเลือดหนักกว่าเดิม <br>ข้อ 4. หากติดเชื้อจะเห็นหนองหรือกลิ่นเหม็นรุนแรงร่วมกับไข้ สีดำคล้ำบ่งบอกเรื่องหลอดเลือด (Vascular compromise) มากกว่า",
+                trick: "Stoma สีชมพู/แดง = ดี / Stoma สีม่วง/ดำ/ซีด = เน่า (ขาดเลือด) รีบรายงานหมอด่วน!",
+                flip_trick: "โจทย์มักถามว่า ผู้ป่วยที่มี Colostomy ควรหลีกเลี่ยงอาหารประเภทใดเพื่อป้องกันกลิ่นและแก๊สที่ทำให้ถุงโป่งพอง? คำตอบ: หลีกเลี่ยง \"กะหล่ำปลี, หัวหอม, ถั่วต่างๆ, ไข่, ปลา, และเครื่องดื่มอัดลม\" เพราะอาหารเหล่านี้จะทำให้เกิดแก๊สและมีกลิ่นเหม็นรุนแรง"
+            },
+            {
+                id: 17,
+                q: "ผู้ป่วยชายอายุ 50 ปี เป็นโรคตับแข็ง (Cirrhosis) มาโรงพยาบาลด้วยอาการซึม สับสน พูดจาไม่รู้เรื่อง ญาติบอกว่าเมื่อวานมีอาการมือสั่นกระพือ (Asterixis) ผลตรวจเลือดพบระดับแอมโมเนีย (Ammonia) ในเลือด 150 mcg/dL (ค่าปกติ 15-45) แพทย์สั่งการรักษาให้ยา Lactulose 30 mL orally ทุก 6 ชั่วโมง เป้าหมายทางการพยาบาลที่บ่งบอกว่ายานี้ออกฤทธิ์ได้ตามวัตถุประสงค์คือข้อใด?",
+                choices: [
+                    "ผู้ป่วยมีปริมาณปัสสาวะเพิ่มขึ้นมากกว่า 50 mL/hr และหน้าท้องยุบลง (Ascites ลดลง)",
+                    "ผู้ป่วยถ่ายอุจจาระเหลว 2-3 ครั้งต่อวัน และระดับความรู้สึกตัว (Level of consciousness) ดีขึ้น",
+                    "อาการตัวเหลืองตาเหลือง (Jaundice) ลดลง และค่า Total Bilirubin ลดลงเข้าสู่เกณฑ์ปกติ",
+                    "อาการคันตามผิวหนัง (Pruritus) ลดลง และไม่พบจุดเลือด (Ecchymosis) เพิ่มเติม"
+                ],
+                ans: 2,
+                correct_exp: "ผู้ป่วยรายนี้กำลังอยู่ในภาวะ โรคสมองเสื่อมจากโรคตับ (Hepatic Encephalopathy) ซึ่งเกิดจากตับแข็งไม่สามารถเปลี่ยนแอมโมเนีย (ของเสียจากโปรตีน) เป็นยูเรียได้ ทำให้แอมโมเนียคั่งและลอยไปทำลายสมอง (ซึม สับสน มือสั่น) ยา Lactulose ไม่ใช่ยาระบายธรรมดา แต่มีกลไกทำให้ลำไส้มีสภาพเป็นกรด ดึงแอมโมเนียจากเลือดกลับเข้ามาในลำไส้ และขับออกทางอุจจาระ ดังนั้น เป้าหมายของยาคือ ให้ผู้ป่วยถ่ายอุจจาระ (ประมาณ 2-4 ครั้ง/วัน) เพื่อขับแอมโมเนีย ซึ่งจะส่งผลให้ผู้ป่วยตื่นขึ้น รู้สึกตัวดีขึ้น",
+                wrong_exp: "ข้อ 1. เป็นผลของยาขับปัสสาวะ (Spironolactone/Furosemide) ที่ให้เพื่อลดน้ำในช่องท้อง <br>ข้อ 3. เป็นเรื่องของการจัดการบิลิรูบิน <br>ข้อ 4. อาการคันเกิดจากเกลือน้ำดี (Bile salts) คั่งที่ผิวหนัง",
+                trick: "ตับแข็ง + แอมโมเนียขึ้นสมอง (ซึม/มือสั่น) = ให้กิน Lactulose ให้ขี้แตก เพื่อเอาแอมโมเนียทิ้ง -> ผู้ป่วยจะตื่นรู้เรื่อง",
+                flip_trick: "หากโจทย์ถามเรื่อง \"การจัดการอาหารในผู้ป่วย Hepatic encephalopathy\" คำตอบคือ \"จำกัดโปรตีน (Low protein diet)\" ในช่วงที่มีอาการรุนแรง เพื่อลดการสร้างแอมโมเนียเพิ่ม"
+            },
+            {
+                id: 18,
+                q: "ผู้ป่วยชายอายุ 45 ปี ดื่มสุราจัด ประวัติปวดท้องบริเวณลิ้นปี่รุนแรงร้าวไปทะลุหลัง (Radiating to back) ตรวจร่างกายพบรอยเลือดสีม่วงคล้ำบริเวณรอบสะดือ (Cullen's sign) ผลเลือดพบ Serum Amylase และ Lipase สูงกว่าปกติ 3 เท่า แพทย์วินิจฉัยตับอ่อนอักเสบเฉียบพลัน (Acute Pancreatitis) ระหว่างประเมินพยาบาลสังเกตเห็นผู้ป่วยมีอาการเกร็งกระตุกของกล้ามเนื้อใบหน้าเมื่อเคาะบริเวณหน้าหู (Positive Chvostek's sign) จากอาการดังกล่าว พยาบาลควรเตรียมสารน้ำหรือยาในข้อใดเพื่อให้การดูแลผู้ป่วยเบื้องต้น?",
+                choices: [
+                    "10% Calcium Gluconate ทางหลอดเลือดดำ (IV) ช้าๆ",
+                    "50% Glucose (Dextrose) ร่วมกับ Regular Insulin ทางหลอดเลือดดำ",
+                    "Potassium Chloride (KCl) ผสมในสารน้ำทางหลอดเลือดดำ",
+                    "Sodium Bicarbonate (NaHCO3) 7.5% ทางหลอดเลือดดำ"
+                ],
+                ans: 1,
+                correct_exp: "ผู้ป่วยเป็น Acute Pancreatitis ที่รุนแรง (มีเลือดออกในช่องท้อง สังเกตจาก Cullen's sign) ในภาวะนี้ เอนไซม์ไลเปสจะย่อยสลายไขมันรอบตับอ่อนเกิดเป็นกรดไขมันอิสระ ซึ่งกรดไขมันนี้จะไปจับกับแคลเซียมในเลือด (Saponification/Fat necrosis) ทำให้เกิดภาวะแคลเซียมในเลือดต่ำรุนแรง (Hypocalcemia) อาการแสดงที่จำเพาะคือ การเกร็งกระตุกของใบหน้าเมื่อเคาะเส้นประสาทที่หน้าหู (Chvostek's sign positive) หรือเกร็งนิ้วมือเมื่อรัดคัฟวัดความดัน (Trousseau's sign) การพยาบาลที่สำคัญคือการเตรียมฉีดแคลเซียมทดแทน (Calcium Gluconate) อย่างช้าๆ",
+                wrong_exp: "ข้อ 2. เป็นการรักษาภาวะ Hyperkalemia <br>ข้อ 3. เป็นการรักษา Hypokalemia <br>ข้อ 4. เป็นการรักษาภาวะเลือดเป็นกรดรุนแรง (Severe Acidosis)",
+                trick: "ตับอ่อนอักเสบ -> ไขมันแตกตัวไปแย่งจับแคลเซียม -> แคลเซียมในเลือดต่ำ (Hypocalcemia) -> เคาะหน้าหูกระตุก (Chvostek's) -> เตรียม 10% Calcium Gluconate",
+                flip_trick: "ข้อสอบชอบถามเรื่องการให้ยาแก้ปวดในผู้ป่วยตับอ่อนอักเสบ คำตอบ: ตามแนวทางข้อสอบสภาฯ มักจะให้หลีกเลี่ยงยา Morphine (เพราะมีทฤษฎีว่าอาจทำให้กล้ามเนื้อหูรูด Sphincter of Oddi หดเกร็ง ทำให้น้ำย่อยตับอ่อนคั่งและปวดมากขึ้น) โดยจะพิจารณาใช้ยาแก้ปวดตัวอื่นแทน เช่น Pethidine (Meperidine) หรือตามแผนการรักษาที่อัปเดตใหม่ ทริคคือ \"ตับอ่อนอักเสบ ห้ามมอร์ฟีน ระวัง Oddi เกร็ง\""
+            },
+            {
+                id: 19,
+                q: "ผู้ป่วยหญิงอายุ 18 ปี เป็นโรคเบาหวานชนิดที่ 1 (DM Type 1) ญาตินำส่งห้องฉุกเฉินด้วยอาการซึม หายใจหอบลึก (Kussmaul breathing) ลมหายใจมีกลิ่นผลไม้ (Fruity breath odor) ผิวหนังแห้งมาก ผลตรวจทางห้องปฏิบัติการ: Blood sugar 480 mg/dL, pH 7.20, HCO3- 12 mEq/L, PaCO2 30 mmHg, Potassium (K+) 5.8 mEq/L ข้อใดคือการรักษาทางการพยาบาล อันดับแรก (First priority) สำหรับผู้ป่วยรายนี้?",
+                choices: [
+                    "บริหารยา Regular Insulin (RI) ทางหลอดเลือดดำ (IV drip) ทันที เพื่อนำน้ำตาลเข้าสู่เซลล์",
+                    "บริหารสารน้ำ 0.9% Normal Saline (NSS) ทางหลอดเลือดดำอย่างรวดเร็ว (Rapid IV hydration)",
+                    "ให้ 7.5% Sodium Bicarbonate IV เพื่อแก้ไขภาวะกรดรุนแรง (Metabolic acidosis)",
+                    "ให้ยาขับปัสสาวะเพื่อลดระดับโพแทสเซียม (K+) ที่สูงกว่าปกติ ป้องกันหัวใจเต้นผิดจังหวะ"
+                ],
+                ans: 2,
+                correct_exp: "ผู้ป่วยรายนี้กำลังอยู่ในภาวะ Diabetic Ketoacidosis (DKA) สังเกตจากน้ำตาลสูง (480), หายใจหอบลึกกลิ่นผลไม้ (คีโตน), และ ABG เป็น Partially compensated metabolic acidosis (pH ต่ำ, HCO3 ต่ำ, CO2 ต่ำเพื่อชดเชย) ในผู้ป่วย DKA ร่างกายจะขาดน้ำอย่างรุนแรงมาก (Severe Dehydration) จากการที่น้ำตาลดึงน้ำออกไปกับปัสสาวะ (Osmotic diuresis) หลักการรักษาอันดับ 1 ของ DKA คือ การให้สารน้ำ 0.9% NSS ทดแทนอย่างรวดเร็ว (Fluid replacement) เพื่อฟื้นฟูปริมาตรเลือดและลดความเข้มข้นของน้ำตาล ก่อนที่จะเริ่มให้ Insulin",
+                wrong_exp: "ข้อ 1. การให้ Insulin ทันทีโดยที่ยังไม่โหลดสารน้ำ จะทำให้น้ำตาลในเลือดลดฮวบ น้ำย้ายเข้าเซลล์ และเกิดภาวะช็อกรุนแรงกว่าเดิม (Insulin ให้เป็นอันดับ 2) <br>ข้อ 3. ไม่แนะนำให้ Bicarbonate เว้นแต่ pH <6.9 หรือรุนแรงมากๆ เพราะเมื่อให้น้ำและอินซูลิน กรดคีโตนจะหายไปเอง <br>ข้อ 4. ค่า K ในเลือดที่สูงตอนแรกเป็น \"Pseudohyperkalemia\" จากภาวะกรด (H+ แลก K+ ออกจากเซลล์) เมื่อให้ Insulin แล้ว K จะโดนดึงกลับเข้าเซลล์และทำให้ค่า K ตกอย่างรวดเร็ว (Hypokalemia) จึงห้ามให้ยาขับปัสสาวะหรือยาลด K",
+                trick: "DKA = Dehydration มาก่อน -> 1. โหลดน้ำ (NSS) -> 2. ให้ Insulin IV -> 3. ตามดู Potassium (K) อย่างใกล้ชิด",
+                flip_trick: "นี่คือจุดที่ออกสอบบ่อยที่สุด! \"เมื่อพยาบาลให้ 0.9% NSS และ IV Insulin ไประยะหนึ่งแล้ว เจาะน้ำตาลปลายนิ้ว (DTX) พบว่า น้ำตาลลดลงมาเหลือ 250 mg/dL พยาบาลควรเตรียมเปลี่ยนสารน้ำเป็นชนิดใด?” คำตอบ: ต้องเปลี่ยนเป็นสารน้ำที่มีน้ำตาลผสมอยู่ เช่น 5% D/N/2 (5% Dextrose in 0.45% NaCl) ทันที! ทริคคือ \"น้ำตาลลงแตะ 250 ปุ๊บ ต้องรีบเติมน้ำตาลเข้าสายน้ำเกลือ\" เพื่อป้องกันภาวะน้ำตาลในเลือดต่ำเฉียบพลัน (Hypoglycemia) และป้องกันสมองบวม (Cerebral edema)"
+            },
+            {
+                id: 20,
+                q: "ผู้ป่วยหญิงอายุ 35 ปี มีประวัติโรคไทรอยด์เป็นพิษ (Hyperthyroidism) วันนี้ประสบอุบัติเหตุทางรถยนต์ มีกระดูกต้นขาหักและปวดรุนแรง หลังรับไว้ในหอผู้ป่วย 2 ชั่วโมง ผู้ป่วยกระสับกระส่ายมาก สับสน มีไข้พุ่งสูง 40.5°C เหงื่อแตกโชก สัญญาณชีพ: BP 170/90 mmHg, HR 150 ครั้ง/นาที แพทย์วินิจฉัยภาวะไทรอยด์วิกฤต (Thyroid Storm/Crisis) การพยาบาลในข้อใดที่ควร หลีกเลี่ยง (Avoid) อย่างเด็ดขาดในขณะนี้?",
+                choices: [
+                    "การให้ยาลดไข้กลุ่ม Acetaminophen (Paracetamol) และการเช็ดตัวด้วยน้ำเย็น (Tepid sponge)",
+                    "การจัดสภาพแวดล้อมให้เงียบสงบ เย็นสบาย และจำกัดการเข้าเยี่ยม",
+                    "การให้ยา Propylthiouracil (PTU) เพื่อยับยั้งการสร้างฮอร์โมนไทรอยด์ตามแผนการรักษา",
+                    "การให้ยาลดไข้กลุ่ม Aspirin (Salicylates) เพื่อลดอุณหภูมิร่างกายอย่างรวดเร็ว"
+                ],
+                ans: 4,
+                correct_exp: "ภาวะ Thyroid storm เป็นภาวะฉุกเฉินที่ฮอร์โมนไทรอยด์หลั่งออกมามากผิดปกติ กระตุ้นการเผาผลาญจนไข้สูงลิ่ว สิ่งที่ ห้ามทำเด็ดขาด คือการให้ยาลดไข้กลุ่ม Aspirin หรือ Salicylates เพราะยาในกลุ่มนี้จะไปแย่งจับกับโปรตีนในเลือด ส่งผลให้ฮอร์โมนไทรอยด์อิสระ (Free T3, T4) หลุดออกมาในกระแสเลือดมากขึ้น ทำให้อาการของไทรอยด์วิกฤตแย่ลงกว่าเดิม",
+                wrong_exp: "ข้อ 1. ควรใช้ Acetaminophen เป็นยาลดไข้ที่ปลอดภัยในภาวะนี้ และใช้การลดไข้ทางกายภาพ (เช็ดตัวเย็น/ผ้าห่มเย็น) <br>ข้อ 2. ผู้ป่วย Hyperthyroid จะหงุดหงิด ขี้ร้อน ต้องจัดห้องแอร์และให้พักผ่อนมากๆ <br>ข้อ 3. ยา PTU เป็นยาหลักในการหยุดการสังเคราะห์ฮอร์โมนใหม่",
+                trick: "ไทรอยด์วิกฤต = ไข้พุ่ง ใจสั่น ห้ามใช้ Aspirin! (เดี๋ยวฮอร์โมนหลุดมาอาละวาดเพิ่ม) ให้ใช้พารา (Paracetamol) แทน",
+                flip_trick: "หากโจทย์ถาม \"การพยาบาลเพื่อลดการใช้ O2 ของร่างกายอันดับแรก\" ในไทรอยด์วิกฤต คือ จัดให้นอนพักบนเตียง (Absolute bed rest) และลดสิ่งกระตุ้นทุกชนิด"
+            },
+            {
+                id: 21,
+                q: "ผู้ป่วยหญิงอายุ 75 ปี มีประวัติโรคหัวใจล้มเหลว รับประทานยาขับปัสสาวะเป็นประจำ ญาตินำส่งโรงพยาบาลด้วยอาการซึมลง สับสน ถามตอบไม่รู้เรื่อง มีอาการคลื่นไส้อาเจียน ผลการตรวจทางห้องปฏิบัติการพบ Serum Sodium (Na+) 115 mEq/L ข้อใดคือการพยาบาลอันดับแรก (First priority) และเหมาะสมที่สุดเพื่อป้องกันภาวะแทรกซ้อนที่รุนแรง?",
+                choices: [
+                    "ดูแลให้สารน้ำ 3% Sodium Chloride (3% NaCl) ทางหลอดเลือดดำอย่างรวดเร็วเพื่อแก้ไขระดับโซเดียมทันที",
+                    "ยกไม้กั้นเตียงขึ้น จัดสภาพแวดล้อมให้ปลอดภัย และเตรียมอุปกรณ์ป้องกันการชัก (Seizure precautions)",
+                    "กระตุ้นให้ผู้ป่วยดื่มน้ำเกลือแร่ (ORS) และรับประทานอาหารที่มีรสเค็มเพิ่มขึ้น",
+                    "ดูแลให้ยาขับปัสสาวะ Furosemide (Lasix) ทางหลอดเลือดดำตามแผนการรักษาเพื่อขับน้ำส่วนเกินออก"
+                ],
+                ans: 2,
+                correct_exp: "ผู้ป่วยมีภาวะโซเดียมในเลือดต่ำอย่างรุนแรง (Severe Hyponatremia: Na < 120 mEq/L) ซึ่งทำให้เกิดภาวะสมองบวม (Cerebral edema) อาการแสดงที่อันตรายที่สุดคือ \"การชัก (Seizure)\" และโคม่า การพยาบาลอันดับแรกเพื่อความปลอดภัยคือ การเตรียมป้องกันการชัก (Seizure precautions) และเฝ้าระวังระดับความรู้สึกตัวอย่างใกล้ชิด",
+                wrong_exp: "ข้อ 1. การให้ 3% NaCl เป็นการรักษาที่ถูกต้อง แต่ ห้ามให้เร็วเด็ดขาด (ต้องให้ช้าๆ ผ่าน infusion pump) เพราะการเพิ่มโซเดียมเร็วเกินไปจะทำให้เกิดภาวะสมองถูกทำลายอย่างถาวร (Osmotic Demyelination Syndrome: ODS) <br>ข้อ 3. โซเดียมต่ำระดับนี้ การกินไม่ทันเวลาและผู้ป่วยซึมเสี่ยงสำลัก <br>ข้อ 4. การให้ยาขับปัสสาวะอาจทำให้เสียโซเดียมเพิ่มขึ้นไปอีก",
+                trick: "โซเดียมต่ำรุนแรง (Na<120) = สมองบวม เสี่ยงชัก -> ยกไม้กั้นเตียง เตรียมไม้กดลิ้น / 3% NaCl ต้องดริปช้าๆ ห้าม Push!",
+                flip_trick: "หากโจทย์เปลี่ยนเป็น \"Sodium 155 mEq/L (Hypernatremia) ผิวแห้ง กระหายน้ำ\" คำตอบคือ \"ดูแลให้สารน้ำ 0.45% NSS หรือ 5% D/W (Hypotonic solution) เพื่อเจือจางความเข้มข้นของเลือด\""
+            },
+            {
+                id: 22,
+                q: "ผู้ป่วยชายอายุ 60 ปี เป็นโรคไตเรื้อรังระยะสุดท้าย (ESRD) ขาดการฟอกเลือดด้วยเครื่องไตเทียม (Hemodialysis) มา 1 สัปดาห์ มาที่ห้องฉุกเฉินด้วยอาการอ่อนเพลียมาก ใจสั่น ตรวจคลื่นไฟฟ้าหัวใจ (EKG) พบลักษณะ Tall peaked T waves และ QRS complex กว้าง ผลเลือดด่วนพบ Potassium (K+) 7.2 mEq/L แพทย์สั่งการรักษาหลายรายการ ข้อใดคือการรักษาที่พยาบาลต้องบริหารให้ผู้ป่วยเป็นอันดับแรก เพื่อรักษาชีวิต?",
+                choices: [
+                    "10% Calcium Gluconate 1 ampule ทางหลอดเลือดดำ (IV) ช้าๆ",
+                    "10% Dextrose 500 mL + Regular Insulin 10 units ทางหลอดเลือดดำ (IV drip)",
+                    "Kalimate (Sodium Polystyrene Sulfonate) 30 กรัม ผสมน้ำ รับประทาน",
+                    "เตรียมอุปกรณ์และประสานงานเพื่อทำการฟอกเลือดฉุกเฉิน (Emergency Hemodialysis) ทันที"
+                ],
+                ans: 1,
+                correct_exp: "ผู้ป่วยมีภาวะโพแทสเซียมในเลือดสูงวิกฤต (Severe Hyperkalemia) ร่วมกับมีการเปลี่ยนแปลงของ EKG (Tall peaked T wave) ซึ่งเสี่ยงต่อภาวะหัวใจหยุดเต้น (Cardiac arrest) ได้ทุกวินาที ยาตัวแรกที่ต้องให้คือ 10% Calcium Gluconate เพราะมีฤทธิ์ในการเข้าไป ปกป้องและคงความเสถียรของกล้ามเนื้อหัวใจ (Stabilize myocardium) ป้องกันหัวใจเต้นผิดจังหวะรุนแรง แม้ว่ายาตัวนี้จะไม่ได้ช่วยลดระดับ K ในเลือดก็ตาม แต่เป็นการซื้อเวลาเพื่อรักษาชีวิต",
+                wrong_exp: "ข้อ 2. (RI + Glucose) เป็นยาตัวที่ 2 ที่ต้องให้เพื่อผลัก K กลับเข้าเซลล์ <br>ข้อ 3. (Kalimate) เป็นยาขับ K ออกทางอุจจาระ ออกฤทธิ์ช้า ไม่ทันต่อภาวะฉุกเฉิน <br>ข้อ 4. การฟอกเลือดคือการแก้ปัญหาที่ต้นเหตุแต่ต้องใช้เวลาเตรียมการ การฉีด Calcium ต้องทำก่อน",
+                trick: "K สูงปรี๊ด (Tall T wave) -> หัวใจจะวาย -> ฉีดแคลเซียม (Calcium Gluconate) ไปกันชนหัวใจไว้ก่อนอันดับ 1!",
+                flip_trick: "หากโจทย์ถามถึง \"กลไกของ Insulin + Glucose ในการรักษา Hyperkalemia\" คำตอบคือ \"Insulin จะทำหน้าที่เป็นกุญแจเปิดเซลล์ และพาน้ำตาลพร้อมกับดึงโพแทสเซียม (K) จากในเลือดกลับเข้าไปเก็บซ่อนไว้ในเซลล์ชั่วคราว ทำให้ค่า K ในเลือดลดลงอย่างรวดเร็ว\""
+            },
+            {
+                id: 23,
+                q: "ผู้ป่วยหญิงอายุ 55 ปี รับไว้ในโรงพยาบาลด้วยการติดเชื้อในระบบทางเดินปัสสาวะ (UTI) ในเวรบ่ายผู้ป่วยมีไข้สูง 39.5°C หนาวสั่น สัญญาณชีพ: BP 80/50 mmHg, HR 120 ครั้ง/นาที, RR 24 ครั้ง/นาที แพทย์ประเมินว่าผู้ป่วยเข้าสู่ภาวะ Septic Shock การพยาบาลที่สำคัญที่สุดที่ต้องทำให้เสร็จสิ้นภายใน 1 ชั่วโมงแรก (1-Hour Bundle) ตามมาตรฐานคือข้อใด?",
+                choices: [
+                    "เริ่มให้ยาปฏิชีวนะทางหลอดเลือดดำ (Broad-spectrum IV antibiotics) ทันที ก่อนที่จะทำการเจาะเลือดเพาะเชื้อ (Hemoculture) เพื่อไม่ให้ล่าช้า",
+                    "เจาะเลือดส่งตรวจหาระดับแลคเตท (Lactate), เจาะเลือดเพาะเชื้อ (Hemoculture) และให้สารน้ำ Crystalloid (เช่น 0.9% NSS) อย่างรวดเร็ว",
+                    "ดูแลให้ยาเพิ่มความดันโลหิต (Vasopressor) เช่น Norepinephrine ทันที เพื่อประคองความดันโลหิตให้ > 90/60 mmHg",
+                    "ใส่สายสวนปัสสาวะ (Foley catheter) เพื่อประเมินปริมาณปัสสาวะ (Urine output) อย่างใกล้ชิดทุก 1 ชั่วโมง"
+                ],
+                ans: 2,
+                correct_exp: "ตามแนวทางการรักษา Surviving Sepsis Campaign (1-Hour Bundle) สิ่งที่พยาบาลต้องรีบทำคือ 1. เจาะวัดระดับ Lactate (เพื่อดูภาวะเนื้อเยื่อขาดออกซิเจน) 2. เจาะเลือดเพาะเชื้อ (Hemoculture) ก่อนให้ยาปฏิชีวนะเสมอ 3. ให้ยาปฏิชีวนะ 4. โหลดสารน้ำ 0.9% NSS หรือ Ringer's Lactate ทันที 30 mL/kg สำหรับภาวะความดันตก การทำตามขั้นตอนในข้อ 2. จึงถูกต้องและครอบคลุมที่สุดในระยะแรก",
+                wrong_exp: "ข้อ 1. ผิดหลักการอย่างร้ายแรง ต้องเจาะ Hemoculture \"ก่อน\" ให้ยาฆ่าเชื้อเสมอ เพื่อให้ทราบเชื้อก่อโรคที่แท้จริง <br>ข้อ 3. ยา Vasopressor จะให้ก็ต่อเมื่อ \"โหลดสารน้ำไปแล้วแต่ความดันยังไม่ขึ้น” ไม่ใช่ให้เป็นอันดับแรก <br>ข้อ 4. การประเมินปัสสาวะเป็นสิ่งสำคัญ แต่ไม่ใช่ Intervention หลักในการช่วยชีวิตภายใน 1 ชั่วโมงแรก",
+                trick: "Sepsis Bundle = เจาะแลคเตท -> เจาะคัลเจอร์ (Hemoculture) -> ดริปยาฆ่าเชื้อ (ATB) -> โหลดน้ำ (NSS) -> ถ้าความดันยังตกค่อยให้ยาบีบเส้นเลือด (Norepinephrin)",
+                flip_trick: "หากโจทย์ถามถึง \"เป้าหมาย (Goal)\" ของการโหลดสารน้ำในผู้ป่วย Septic shock ที่แสดงว่าเนื้อเยื่อกลับมามีเลือดไปเลี้ยงเพียงพอแล้ว ให้มองหาช้อยส์ที่บอกว่า \"ค่าความดันโลหิตเฉลี่ย (MAP) >= 65 mmHg และ ปัสสาวะออก >= 0.5 mL/kg/hr\""
+            },
+            {
+                id: 24,
+                q: "ผู้ป่วยชายอายุ 45 ปี ได้รับการผ่าตัดด่วนทางหน้าท้อง (Exploratory Laparotomy) เนื่องจากไส้ติ่งแตก (Ruptured appendicitis) หลังผ่าตัดวันที่ 3 ผู้ป่วยไอแรงมากต่อเนื่อง จู่ๆ ผู้ป่วยร้องตะโกนว่า \"มีอะไรแตกที่หน้าท้อง!\" พยาบาลวิ่งไปดูพบว่าแผลผ่าตัดแยกและมีลำไส้บางส่วนทะลักออกมาด้านนอก (Evisceration) การพยาบาลอันดับแรกคือข้อใด?",
+                choices: [
+                    "รีบสวมถุงมือปราศจากเชื้อ (Sterile gloves) และพยายามดันลำไส้กลับเข้าไปในช่องท้องอย่างเบามือ",
+                    "จัดให้ผู้ป่วยนอนราบศีรษะต่ำ (Trendelenburg) เพื่อใช้แรงโน้มถ่วงดึงลำไส้กลับเข้าไป",
+                    "ใช้ผ้าก๊อซปราศจากเชื้อชุบน้ำเกลือ (Sterile NSS) ปิดคลุมบริเวณลำไส้ที่ทะลักออกมา และจัดให้นอนหงายชันเข่าขึ้น (Low Fowler's with knees bent)",
+                    "ใช้ผ้าสะอาดพันรัดหน้าท้อง (Abdominal binder) ให้แน่นเพื่อป้องกันลำไส้ทะลักออกมาเพิ่มขึ้น และรีบรายงานแพทย์"
+                ],
+                ans: 3,
+                correct_exp: "ภาวะแผลปริและลำไส้ทะลัก (Evisceration) เป็นภาวะฉุกเฉินทางศัลยกรรม สิ่งสำคัญที่สุดคือการ รักษาความชุ่มชื้นของลำไส้และป้องกันการติดเชื้อ โดยใช้ผ้าก๊อซ Sterile ชุบ NSS ปิดคลุมไว้ และจัดท่า Low Fowler's ร่วมกับชันเข่าขึ้น (หรือใช้หมอนรองใต้เข่า) เพื่อลดความตึงของกล้ามเนื้อหน้าท้อง (Relax abdominal muscles) ป้องกันไม่ให้ลำไส้ทะลักออกมาอีก จากนั้นรีบรายงานแพทย์และเตรียมตัวส่งห้องผ่าตัดด่วน",
+                wrong_exp: "ข้อ 1. ห้ามดันลำไส้กลับเข้าช่องท้องเด็ดขาด เพราะจะนำเชื้อโรคเข้าไป ทำให้ติดเชื้อรุนแรง (Peritonitis) <br>ข้อ 2. ท่านอนราบศีรษะต่ำจะยิ่งทำให้กล้ามเนื้อหน้าท้องตึงและอวัยวะดันขึ้นมา <br>ข้อ 4. การรัดหน้าท้องทับลำไส้ที่ทะลักออกมาจะทำให้ลำไส้ขาดเลือด (Bowel ischemia)",
+                trick: "ไส้ทะลัก (Evisceration) = ห้ามดันกลับ / เอาผ้า Sterile ชุบ NSS ปิด / นอนชันเข่า (ลดหน้าท้องตึง) / โทรตามหมอผ่าตัด",
+                flip_trick: "หากโจทย์บอกว่าผู้ป่วยไอแรง ได้ยินเสียง \"ดังกิ๊ก\" มีน้ำเหลืองเลือดซึม (Serosanguineous) แต่ \"ไม่มีลำไส้ทะลักออกมา\" อาการนี้คือ แผลแยก (Dehiscence) ธรรมดา การพยาบาลคือ \"จัดให้นอนหงายชันเข่า งดน้ำงดอาหาร (NPO) และรายงานแพทย์\" (ไม่ต้องเอาผ้าเปียกไปปิด เพราะไม่มีไส้ออกมา)"
+            },
+            {
+                id: 25,
+                q: "ผู้ป่วยหญิงอายุ 30 ปี มารับการรักษาด้วยอาการติดเชื้อที่ผิวหนัง พยาบาลเริ่มให้ยาปฏิชีวนะ Ceftriaxone ทางหลอดเลือดดำ (IV) ผ่านไป 5 นาที ผู้ป่วยมีอาการกระสับกระส่าย หายใจเสียงดังจี๊ด (Wheezing) ริมฝีปากบวม ผื่นแดงนูนคันตามตัว สัญญาณชีพ: BP 70/40 mmHg, HR 135 ครั้ง/นาที การพยาบาลและการบริหารยาในข้อใดถูกต้องและเร่งด่วนที่สุดสำหรับภาวะนี้?",
+                choices: [
+                    "หยุดให้ยาปฏิชีวนะทันที และเตรียมฉีดยา Epinephrine (Adrenaline) 1:1,000 เข้าทางกล้ามเนื้อ (IM) บริเวณต้นขาด้านนอก",
+                    "หยุดให้ยาปฏิชีวนะทันที และเตรียมฉีดยา Chlorpheniramine (CPM) และ Dexamethasone ทางหลอดเลือดดำ (IV)",
+                    "ปรับลดอัตราการหยดของยาปฏิชีวนะให้ช้าลง และให้ออกซิเจน Mask with bag 10 L/min",
+                    "รีบทำการกดหน้าอก (CPR) ทันที เนื่องจากความดันโลหิตตกและหัวใจเต้นเร็วมาก"
+                ],
+                ans: 1,
+                correct_exp: "ผู้ป่วยมีภาวะ Anaphylactic shock (แพ้ยารุนแรง: หายใจจี๊ด, ปากบวม, ผื่น, ช็อกความดันตก) ขั้นตอนแรกสุดคือ \"Stop ต้นเหตุ (หยุดยา)\" และยาที่เป็นพระเอกในการกู้ชีพ (First-line drug) คือ Epinephrine (Adrenaline) 1:1,000 บริหารโดยการฉีดเข้ากล้ามเนื้อ (IM) บริเวณต้นขาด้านนอก (Vastus lateralis) เพราะยาจะออกฤทธิ์เร็วที่สุดในการขยายหลอดลมและเพิ่มความดันโลหิต",
+                wrong_exp: "ข้อ 2. ยาแก้แพ้ (CPM) และสเตียรอยด์ (Dexamethasone) เป็นยารอง (Second-line) ออกฤทธิ์ช้า ช่วยลดการอักเสบระยะยาว แต่ไม่สามารถแก้ภาวะหลอดลมตีบและความดันตกเฉียบพลันได้ทัน <br>ข้อ 3. การแพ้ยารุนแรงต้อง \"หยุดยา\" ทันที ห้ามให้ต่อเด็ดขาด <br>ข้อ 4. ผู้ป่วยยังรู้สึกตัวและมีชีพจรอยู่ (HR 135) ไม่ใช่ภาวะหัวใจหยุดเต้น (Cardiac arrest) จึงยังไม่ต้อง CPR",
+                trick: "แพ้ยารุนแรง (ช็อก/หลอดลมตีบ) -> ปิดยา -> ปัก Adrenaline (Epinephrine) 1:1,000 เข้ากล้ามเนื้อ (IM) หน้าขา ทันที!",
+                flip_trick: "หากโจทย์ถามเจาะจงถึง \"ตำแหน่ง\" ที่ดีที่สุดในการฉีด Adrenaline IM ในผู้ใหญ่ตอนช็อก คำตอบคือ \"กล้ามเนื้อหน้าขาด้านนอก (Vastus lateralis)\" ครับ ห้ามตอบต้นแขน (Deltoid) เพราะหน้าขามีเลือดไปเลี้ยงเยอะ ยาจะดูดซึมและกู้ชีพได้เร็วกว่ามาก"
+            },
+            {
+                id: 26,
+                q: "ผู้ป่วยชายอายุ 50 ปี รับประทานยาลดกรดยูริก (Allopurinol) มา 2 สัปดาห์ มาโรงพยาบาลด้วยอาการไข้สูง ปวดแสบปวดร้อนตามตัว มีผื่นแดงทั่วตัว และมีตุ่มน้ำใสขนาดใหญ่พองลอกหลุดลอก (Blister/Desquamation) มากกว่า 30% ของพื้นที่ผิวร่างกาย แพทย์วินิจฉัยเป็นภาวะ Toxic Epidermal Necrolysis (TEN) ข้อใดคือปัญหาทางการพยาบาลที่สำคัญที่สุดที่ต้องเฝ้าระวังและให้การพยาบาลอย่างใกล้ชิด?",
+                choices: [
+                    "ความเสี่ยงต่อการเกิดแผลเป็นติดยึด (Contracture) บริเวณข้อต่อต่างๆ",
+                    "ความเสี่ยงต่อการสูญเสียน้ำและเกลือแร่ทางผิวหนังอย่างรุนแรง และการติดเชื้อในกระแสเลือด",
+                    "ภาวะบกพร่องในการรับภาพและแสงเนื่องจากการอักเสบของเยื่อบุตาขาว",
+                    "ความวิตกกังวลเกี่ยวกับการเปลี่ยนแปลงของภาพลักษณ์ (Altered body image)"
+                ],
+                ans: 2,
+                correct_exp: "TEN (รวมถึง Steven-Johnson syndrome ที่รุนแรง) คือภาวะแพ้ยารุนแรงจนผิวหนังและเยื่อบุลอกหลุดเหมือนโดนไฟไหม้ระดับรุนแรง (คล้าย Burn) เมื่อไม่มีผิวหนังปกคลุม ร่างกายจะ สูญเสียน้ำและโปรตีนออกทางแผลจำนวนมหาศาล (Hypovolemic shock) และผิวหนังที่เปิดโล่งคือประตูรับเชื้อโรคขนาดใหญ่ ทำให้เสี่ยงต่อ การติดเชื้อในกระแสเลือด (Sepsis) จนเสียชีวิตได้ การดูแลจะเน้นเรื่อง Fluid replacement และ Reverse isolation (การแยกผู้ป่วยเพื่อป้องกันเราเอาเชื้อไปติดเขา) อย่างเคร่งครัด",
+                wrong_exp: "ข้อ 1, 3, และ 4 เป็นปัญหาที่พบได้และต้องดูแล แต่ไม่ใช่ปัญหาที่คุกคามชีวิต (Life-threatening) เท่ากับภาวะช็อกจากการเสียน้ำและการติดเชื้อในระยะวิกฤตนี้",
+                trick: "SJS / TEN (แพ้ยาผิวลอก) = ดูแลเหมือนคนไข้ไฟไหม้ (Burn) -> โหลดน้ำกันช็อก + คุมความสะอาดขั้นสุด (Reverse Isolation) กันติดเชื้อ",
+                flip_trick: "หากโจทย์ถามถึง \"อาการนำ (Early signs)\" ก่อนที่ผิวหนังจะลอกทั้งตัว ให้มองหาช้อยส์ที่มีความผิดปกติของ \"เยื่อบุ (Mucous membrane)\" เป็นอันดับแรก เช่น ตาแดง อักเสบสู้แสงไม่ได้ มีแผลในปาก หรือเจ็บแสบบริเวณอวัยวะเพศ"
+            },
+            {
+                id: 27,
+                q: "ผู้ป่วยหญิงอายุ 65 ปี เป็นโรคไตเรื้อรังระยะสุดท้าย (End-Stage Renal Disease: ESRD) มีเส้นเลือดฟอกไต (Arteriovenous Fistula: AVF) ที่แขนซ้าย ผลการตรวจทางห้องปฏิบัติการวันนี้พบ BUN 85 mg/dL, Creatinine 8.5 mg/dL, GFR 12 mL/min/1.73 m² ข้อใดคือการพยาบาลที่ถูกต้องที่สุดสำหรับผู้ป่วยรายนี้?",
+                choices: [
+                    "แนะนำให้ผู้ป่วยรับประทานอาหารประเภทโปรตีนสูง (High protein diet) เพื่อทดแทนโปรตีนที่รั่วออกทางปัสสาวะ",
+                    "ประเมินการทำงานของเส้นเลือดฟอกไต (AVF) ที่แขนซ้าย โดยการคลำหาเสียงฟู (Bruit) และฟังความสั่นสะเทือน (Thrill)",
+                    "ห้ามวัดความดันโลหิต เจาะเลือด หรือแทงสายน้ำเกลือ ที่แขนข้างซ้าย (ข้างที่มี AVF) โดยเด็ดขาด",
+                    "ดูแลให้ได้รับยาขับปัสสาวะ (Thiazide diuretics) เพื่อช่วยขับของเสียที่คั่งค้าง (BUN/Cr ที่สูง) ออกทางปัสสาวะ"
+                ],
+                ans: 3,
+                correct_exp: "ผู้ป่วยที่มีเส้นเลือดฟอกไต (AV Fistula) กฎเหล็กของการพยาบาลคือ \"ห้ามทำหัตถการใดๆ ที่แขนข้างนั้น (No BP, No blood draw, No IV)\" เพื่อป้องกันเส้นเลือดตีบตัน อักเสบ หรือแตก (Preserve AVF) เพราะเส้นเลือดนี้คือ \"เส้นชีวิต\" ของผู้ป่วย ESRD (GFR < 15) ที่ต้องใช้ฟอกเลือดไปตลอดชีวิต",
+                wrong_exp: "ข้อ 1. ผู้ป่วย CKD ที่ยังไม่ได้ฟอกเลือด ต้องจำกัดโปรตีน (Low protein) เพื่อลดการเกิดของเสีย (BUN) <br>ข้อ 2. สลับกันครับ ที่ถูกต้องคือ คลำหาความสั่นสะเทือน (Thrill) และใช้หูฟัง ฟังเสียงฟู (Bruit) <br>ข้อ 4. ในระยะ ESRD (GFR 12) ไตแทบไม่ทำงานแล้ว การให้ยาขับปัสสาวะมักไม่ได้ผลและไม่ได้ช่วยขับ BUN/Cr",
+                trick: "เส้นฟอกไต (AVF) = ห้ามเจาะ ห้ามรัด ห้ามวัดความดันแขนนั้น! / คลำเจอสั่น (Thrill) ฟังเจอเสียง (Bruit) = เส้นเลือดดีพร้อมใช้",
+                flip_trick: "หากโจทย์ถามถึงการประเมินว่าเส้นฟอกไต \"อุดตัน (Occlusion) หรือพังแล้ว\" คำตอบคือ พยาบาล \"คลำไม่พบความสั่นสะเทือน (Thrill) และฟังไม่ได้ยินเสียงฟู (Bruit)\" ถ้าเจอแบบนี้ต้องรีบรายงานแพทย์ด่วน"
+            },
+            {
+                id: 28,
+                q: "ผู้ป่วยชายอายุ 70 ปี ได้รับการผ่าตัดต่อมลูกหมากโตผ่านกล้อง (TURP) กลับมาที่หอผู้ป่วยพร้อมใส่สายสวนปัสสาวะชนิด 3 หาง (3-way Foley catheter) และทำการล้างกระเพาะปัสสาวะต่อเนื่อง (Continuous Bladder Irrigation: CBI) พยาบาลสังเกตพบว่าน้ำที่ไหลออกมาในถุงปัสสาวะมีสีแดงสดเข้มและมีลิ่มเลือด (Blood clots) ขนาดใหญ่ปนออกมา ผู้ป่วยบ่นปวดเกร็งบริเวณท้องน้อยมาก ปริมาณน้ำไหลออกน้อยกว่าน้ำที่ไหลเข้า การพยาบาลอันดับแรกคือข้อใด?",
+                choices: [
+                    "ปิดสายน้ำเกลือสำหรับล้าง (Clamp irrigation) ทันที และรายงานแพทย์",
+                    "บีบรูดสายปัสสาวะ (Milking) หรือใช้กระบอกสูบดูดดัน (Manual irrigation) ด้วย 0.9% NSS ปราศจากเชื้อจนกว่าลิ่มเลือดจะหลุดและน้ำใสขึ้น",
+                    "เพิ่มอัตราการหยดของน้ำเกลือที่ใช้ล้าง (Increase CBI rate) ให้เร็วที่สุดเพื่อละลายลิ่มเลือด",
+                    "ดูแลให้ยาแก้ปวดชนิด Antispasmodic (เช่น Buscopan) ตามแผนการรักษาเพื่อลดอาการปวดเกร็งกระเพาะปัสสาวะ (Bladder spasm)"
+                ],
+                ans: 2,
+                correct_exp: "อาการปวดเกร็งท้องน้อย น้ำไหลออกน้อยกว่าไหลเข้า และมีลิ่มเลือดใหญ่ บ่งบอกถึง ภาวะลิ่มเลือดอุดตันสายสวน (Clot retention) ซึ่งทำให้กระเพาะปัสสาวะโป่งพองและเกร็งปวด (Bladder spasm) การพยาบาลอันดับแรกเพื่อแก้ไขการอุดตันคือ การทำ Manual irrigation โดยใช้ Syringe ใหญ่สูบ NSS ปราศจากเชื้อ ฉีดดันและดูดลิ่มเลือดออกมาจนกว่าสายจะโล่งและน้ำปัสสาวะไหลสะดวก",
+                wrong_exp: "ข้อ 1. การ Clamp สายยิ่งทำให้เลือดขังและอุดตันหนักกว่าเดิม <br>ข้อ 3. ถ้าสายอุดตันอยู่แล้ว การเปิดน้ำเข้าเร็วๆ จะยิ่งทำให้น้ำค้างในกระเพาะปัสสาวะจนกระเพาะปัสสาวะแตกได้ <br>ข้อ 4. ยาแก้ปวดเกร็งเป็นการรักษาปลายเหตุ ต้องแก้การอุดตันที่เป็นต้นเหตุก่อน",
+                trick: "TURP ทำ CBI -> น้ำเข้ามากกว่าน้ำออก + ปวดเกร็ง = สายตันจากลิ่มเลือด -> ต้องล้างสาย (Manual irrigation) ดูดลิ่มเลือดออกให้โล่งก่อน!",
+                flip_trick: "หากโจทย์บอกว่า \"น้ำไหลเข้าออกได้ดี ปัสสาวะสีชมพูใส ไม่มีลิ่มเลือดอุดตัน\" แต่ผู้ป่วยยังบ่น \"ปวดเกร็งอยากเบ่งฉี่ตลอดเวลา\" (Bladder spasm) ห้ามไปล้างสายเด็ดขาด! ให้ตอบว่า \"ดูแลให้ยาแก้ปวดเกร็ง (Antispasmodic) เช่น ยาเหน็บ B&O หรือ Buscopan ตามแผนการรักษา\""
+            },
+            {
+                id: 29,
+                q: "ผู้ป่วยหญิงอายุ 45 ปี มารับยาเคมีบำบัด (Chemotherapy) รอบที่ 3 มีอาการเยื่อบุช่องปากอักเสบ (Stomatitis/Mucositis) รุนแรง มีแผลแดงและฝ้าขาวทั่วช่องปากและลำคอ กลืนอาหารลำบาก ผลเลือดพบ WBC 2,000 cell/mm³ คำแนะนำและการพยาบาลข้อใดเหมาะสมที่สุดสำหรับผู้ป่วยรายนี้?",
+                choices: [
+                    "แนะนำให้ใช้น้ำยาบ้วนปากที่มีส่วนผสมของแอลกอฮอล์ (Commercial mouthwash) เพื่อฆ่าเชื้อแบคทีเรียและเชื้อราในช่องปาก",
+                    "แนะนำให้รับประทานอาหารรสจัดและอุ่นจัดเพื่อกระตุ้นความอยากอาหารที่ลดลงจากยาเคมีบำบัด",
+                    "แนะนำให้ทำความสะอาดช่องปากด้วยน้ำเกลือ (0.9% NSS) หรือน้ำผสมเบกกิ้งโซดา (Baking soda) อมกลั้วปากบ่อยๆ",
+                    "งดการแปรงฟันทุกกรณีจนกว่าแผลจะหาย เพื่อป้องกันการเลือดออกและลดความเจ็บปวด"
+                ],
+                ans: 3,
+                correct_exp: "ผู้ป่วยรับคีโมมักเกิดเยื่อบุช่องปากอักเสบ (Mucositis) การดูแลที่ถูกต้องและอ่อนโยนที่สุดคือการบ้วนปากด้วยน้ำเกลือ (0.9% NSS) หรือน้ำสะอาดผสม Sodium bicarbonate (Baking soda) เพื่อลดความเป็นกรดในช่องปาก ชะล้างคราบสกปรก และไม่ทำให้แสบแผล ช่วยส่งเสริมการหายของแผล",
+                wrong_exp: "ข้อ 1. น้ำยาบ้วนปากตามท้องตลาดมีแอลกอฮอล์ จะทำให้เยื่อบุที่บอบบางแสบร้อน แห้ง และอักเสบรุนแรงขึ้น (ข้อห้าม) <br>ข้อ 2. อาหารรสจัดและร้อนจัดจะกัดแผล ต้องทานอาหารรสอ่อน อ่อนนุ่ม (Soft/Bland diet) และเย็น <br>ข้อ 4. ยังต้องทำความสะอาดช่องปาก แต่ให้ใช้แปรงขนนุ่มพิเศษ (Extra-soft toothbrush) หรือใช้ไม้พันสำลีชุบน้ำเกลือเช็ดแทนการงดไปเลย เพราะถ้างดจะยิ่งติดเชื้อ",
+                trick: "แผลในปากจากคีโม (Mucositis) = ห้ามแอลกอฮอล์ ห้ามเผ็ด ห้ามร้อน / ให้กลั้วคอด้วยน้ำเกลือ (NSS) หรือเบกกิ้งโซดา แปรงฟันขนนุ่มๆ",
+                flip_trick: "หากโจทย์เพิ่มข้อมูลว่า ผู้ป่วยมี \"เกล็ดเลือดต่ำมาก (Platelet < 20,000)\" ร่วมด้วย ทริคคือ \"ห้ามใช้ไหมขัดฟัน (Floss) และงดการแปรงฟันด้วยแปรงทุกชนิด\" ให้เปลี่ยนไปใช้ \"ไม้พันสำลี (Sponge swab) ชุบน้ำเกลือเช็ดทำความสะอาดเบาๆ แทน\" เพื่อป้องกันเลือดออกรุนแรงในช่องปากครับ"
+            },
+            {
+                id: 30,
+                q: "ผู้ป่วยหญิงอายุ 50 ปี ได้รับการผ่าตัดเต้านมและเลาะต่อมน้ำเหลืองใต้รักแร้ข้างขวาออกทั้งหมด (Modified Radical Mastectomy: MRM) กลับมาที่หอผู้ป่วยในวันแรก ข้อใดคือการพยาบาลที่ ถูกต้องและสำคัญที่สุด เพื่อป้องกันภาวะแขนบวมน้ำเหลือง (Lymphedema) ที่แขนขวา?",
+                choices: [
+                    "กระตุ้นให้ผู้ป่วยบีบลูกบอลยาง (Hand exercise) ด้วยมือข้างขวาทันทีเมื่อรู้สึกตัวดี เพื่อเพิ่มการไหลเวียน",
+                    "ยกแขนขวาให้สูงกว่าระดับหัวใจ (Elevate arm) โดยใช้หมอนรอง ตั้งแต่ข้อศอกจนถึงปลายมือ",
+                    "ใช้ผ้ายืด (Elastic bandage) พันรอบแขนขวาให้แน่นเพื่อป้องกันของเหลวคั่ง",
+                    "ติดป้ายเตือนที่หัวเตียงว่า \"ห้ามวัดความดันโลหิต ห้ามเจาะเลือด ห้ามให้สารน้ำ ที่แขนซ้าย\""
+                ],
+                ans: 2,
+                correct_exp: "การเลาะต่อมน้ำเหลืองที่รักแร้ (Axillary node dissection) จะทำให้การระบายน้ำเหลืองที่แขนข้างนั้นเสียไป เสี่ยงต่อการเกิดภาวะแขนบวม (Lymphedema) การพยาบาลที่สำคัญในระยะแรกคือ การยกแขนข้างที่ผ่าตัด (แขนขวา) ให้สูงกว่าระดับหัวใจ โดยรองด้วยหมอนเพื่อให้แรงโน้มถ่วงช่วยระบายน้ำเหลืองและเลือดดำกลับเข้าสู่ร่างกาย ลดบวม",
+                wrong_exp: "ข้อ 1. การบีบลูกบอลทำได้ แต่ใน \"วันแรก\" หลังผ่าตัดยังเร็วเกินไป อาจทำให้แผลตึง เลือดออก หรือปวดมาก ควรเริ่มจากการขยับนิ้วมือเบาๆ ก่อน <br>ข้อ 3. การพันผ้ายืดแน่นเกินไปจะยิ่งรัดขัดขวางการไหลเวียนเลือด <br>ข้อ 4. ข้อความถูกหลักการ แต่ระบุข้างผิด! ต้องห้ามทำหัตถการที่ \"แขนขวา\" (ข้างที่ผ่าตัด) ไม่ใช่แขนซ้าย",
+                trick: "ตัดนมห้ามเจาะ ตัดแขนห้ามวัด (ความดัน) แขนข้างที่ตัด! / นอนยกแขนสูงกว่าหัวใจให้เลือดและน้ำเหลืองไหลกลับ",
+                flip_trick: "หากโจทย์ถามว่า ผู้ป่วยจะเริ่มทำกายบริหารแขนแบบยกเหนือศีรษะ เช่น \"การไต่ผนัง (Wall climbing)\" ได้เมื่อไหร่ คำตอบคือ \"เริ่มทำได้หลังจากที่แพทย์ถอดสายระบายเลือด (Drain) ออกแล้วเท่านั้น\" (ช่วงที่ยังมีสาย Drain ให้ทำแค่กำแบมือ ดัดข้อมือ หรือหมุนข้อศอกเบาๆ เพื่อไม่ให้สายหลุด)"
+            },
+            {
+                id: 31,
+                q: "ผู้ป่วยชายอายุ 25 ปี ประสบอุบัติเหตุรถจักรยานยนต์ชนเสาไฟฟ้า ไม่สวมหมวกกันน็อก แรกรับที่ห้องฉุกเฉิน ผู้ป่วยไม่รู้สึกตัว มีเสียงหายใจกรน (Snoring) อัตราการหายใจ 8 ครั้ง/นาที SpO2 85% คลำชีพจรที่คอได้เบาเร็ว มีรอยช้ำและถลอกบริเวณหน้าผากและลำคอ การพยาบาลอันดับแรก (First priority) ในการจัดการทางเดินหายใจ (Airway management) คือข้อใด?",
+                choices: [
+                    "ใช้เครื่องดูดเสมหะ (Suction) ทำความสะอาดช่องปากและลำคอทันที",
+                    "ทำการเปิดทางเดินหายใจด้วยวิธีดันหน้าผากและเชยคาง (Head tilt-chin lift maneuver)",
+                    "ทำการเปิดทางเดินหายใจด้วยวิธียกขากรรไกรล่าง (Jaw thrust maneuver) โดยไม่ขยับคอ",
+                    "เตรียมอุปกรณ์และรายงานแพทย์เพื่อทำการใส่ท่อช่วยหายใจ (Endotracheal intubation) ด่วน"
+                ],
+                ans: 3,
+                correct_exp: "ในผู้ป่วยอุบัติเหตุ (Trauma) ที่มีรอยโรคบริเวณศีรษะหรือคอเหนือกระดูกไหปลาร้า ต้องสงสัยเสมอว่าอาจมีการบาดเจ็บของกระดูกสันหลังส่วนคอ (Cervical spine injury) อาการหายใจเสียงกรนเกิดจากโคนลิ้นตกไปอุดกั้นทางเดินหายใจ การเปิดทางเดินหายใจที่ปลอดภัยที่สุดเพื่อไม่ให้กระดูกคอเคลื่อนไปกดทับไขสันหลัง คือการใช้เทคนิค Jaw thrust maneuver (ยกขากรรไกรขึ้นโดยให้คออยู่นิ่งที่สุด)",
+                wrong_exp: "ข้อ 1. การ Suction ทำได้ต่อเมื่อมีเสมหะหรือเลือดอุดกั้น แต่ต้องเปิด Airway ก่อน <br>ข้อ 2. Head tilt-chin lift เป็นข้อห้าม (Contraindication) ในผู้ป่วยสงสัย C-spine injury เพราะต้องแหงนคอ <br>ข้อ 4. การใส่ท่อช่วยหายใจเป็นขั้นตอนต่อไป (Definitive airway) แต่ \"อันดับแรก\" พยาบาลต้องใช้มือเปิด Airway เบื้องต้นก่อน",
+                trick: "อุบัติเหตุสลบ คอสงสัยหัก = ห้ามแหงนคอ (Head tilt) เด็ดขาด ให้ใช้ Jaw thrust ดึงกรามขึ้นแทน!",
+                flip_trick: "หากโจทย์ถามถึงอุปกรณ์ที่ช่วยป้องกันทางเดินหายใจอุดกั้นในผู้ป่วย “ไม่รู้สึกตัวและไม่มี Reflex การกลืน\" คำตอบคือ การใส่ Oropharyngeal airway (OPA)"
+            },
+            {
+                id: 32,
+                q: "ผู้ป่วยชายอายุ 40 ปี พลัดตกจากที่สูง 5 เมตร บ่นปวดบริเวณสะโพกรุนแรง ขยับไม่ได้ ตรวจพบรอยช้ำขนาดใหญ่ที่บริเวณหัวเหน่า (Symphysis pubis) สัญญาณชีพ: BP 70/40 mmHg, HR 135 ครั้ง/นาที, RR 28 ครั้ง/นาที ผิวหนังซีดเย็น เหงื่อออกตัวเย็น (Cold clammy skin) ข้อใดคือการพยาบาลที่ต้องเร่งปฏิบัติเพื่อช่วยชีวิตผู้ป่วยรายนี้?",
+                choices: [
+                    "รัดตรึงกระดูกเชิงกราน (Pelvic binder) และเปิดเส้นเลือดขนาดใหญ่ 2 เส้นเพื่อโหลดสารน้ำ 0.9% NSS ทันที",
+                    "จัดท่า Trendelenburg (นอนศีรษะต่ำ) เพื่อเพิ่มเลือดไปเลี้ยงสมอง และให้ออกซิเจน Mask with bag 10 L/min",
+                    "ใส่สายสวนปัสสาวะ (Foley catheter) เพื่อประเมินภาวะช็อกจากการเสียเลือดโดยดูจาก Urine output",
+                    "ดูแลให้ยาแก้ปวด Morphine ทางหลอดเลือดดำ เพื่อลดอาการปวดที่เป็นสาเหตุของภาวะช็อก (Neurogenic shock)"
+                ],
+                ans: 1,
+                correct_exp: "อาการปวดสะโพก รอยช้ำที่หัวเหน่า บ่งบอกถึงกระดูกเชิงกรานหัก (Fractured pelvic) ซึ่งเป็นจุดที่สามารถเสียเลือดซ่อนเร้นในช่องท้องได้ถึง 2,000 - 3,000 mL ทำให้ผู้ป่วยเกิดภาวะ Hypovolemic shock (ความดันตก ชีพจรเร็ว ตัวเย็นซีด) การปฐมพยาบาลและช่วยชีวิตที่สำคัญที่สุดคือ การใช้ Pelvic binder หรือผ้าปูเตียงรัดตรึงสะโพกเพื่อห้ามเลือด (Stop bleeding) ร่วมกับการโหลดสารน้ำ (Isotonic solution) ทาง IV เส้นใหญ่ (เบอร์ 18 ขึ้นไป) 2 เส้นเพื่อกู้ความดันโลหิต",
+                wrong_exp: "ข้อ 2. ท่า Trendelenburg ปัจจุบันไม่แนะนำในภาวะช็อกจากการบาดเจ็บ เพราะรบกวนการหายใจ <br>ข้อ 3. ห้ามใส่สายสวนปัสสาวะเด็ดขาดในรายที่สงสัยกระดูกเชิงกรานหัก จนกว่าจะแน่ใจว่าท่อปัสสาวะไม่ขาด <br>ข้อ 4. ช็อกในเคสนี้คือเสียเลือด (Hemorrhagic) ไม่ใช่ Neurogenic shock และการให้ Morphine ตอนที่ BP 70/40 จะยิ่งทำให้ความดันตกจนหัวใจหยุดเต้น",
+                trick: "กระดูกเชิงกรานหัก = แหล่งซ่อนเลือดมหาศาล เสี่ยงช็อกตาย -> รัดสะโพกให้แน่น (Pelvic binder) + โหลดน้ำขวดโตด่วน!",
+                flip_trick: "หากโจทย์ถามถึง \"ตำแหน่งที่ถูกต้อง\" ในการรัด Pelvic binder หรือการใช้ผ้าปูเตียงรัดเพื่อห้ามเลือด ทริคคือ \"ห้ามเลือกช้อยส์ที่บอกว่ารัดตรงเอว (Waist) หรือรัดเหนือปีกกระดูกเชิงกราน (Iliac crest) เด็ดขาด!\" เพราะถ้าไปรัดด้านบน จะยิ่งทำให้กระดูกเชิงกรานด้านล่างแบะออก เลือดจะยิ่งทะลักหนักกว่าเดิม คำตอบที่ถูกต้องคือ: ต้องรัดที่ \"ระดับกระดูก Greater trochanter\" (แนวเดียวกับข้อสะโพก หรือตรงกับกระดูกหัวเหน่าพอดี)"
+            },
+            {
+                id: 33,
+                q: "ผู้ป่วยหญิงอายุ 55 ปี ขับรถยนต์ชนต้นไม้ หน้าอกกระแทกพวงมาลัยอย่างแรง หายใจหอบเหนื่อยมาก ร้องเจ็บหน้าอกทุกครั้งที่หายใจ พยาบาลประเมินหน้าอกพบว่า ขณะหายใจเข้า ทรวงอกซีกซ้ายยุบลง และขณะหายใจออก ทรวงอกซีกซ้ายโป่งพองขึ้น (Paradoxical movement) คลำพบเสียงกรอบแกรบใต้ผิวหนัง (Crepitus) ผล ABG พบ PaO2 55 mmHg ข้อใดคือเป้าหมายหลักในการรักษาภาวะนี้?",
+                choices: [
+                    "การเจาะระบายลมในช่องเยื่อหุ้มปอด (Needle thoracentesis) อย่างเร่งด่วน",
+                    "การดามกระดูกซี่โครงจากภายนอกด้วยผ้ายืด (Elastic bandage) ให้แน่นเพื่อลดการเคลื่อนไหว",
+                    "การใส่ท่อช่วยหายใจและใช้เครื่องช่วยหายใจชนิดแรงดันบวก (Positive Pressure Ventilation)",
+                    "การเจาะเยื่อหุ้มหัวใจ (Pericardiocentesis) เพื่อระบายเลือดที่กดทับหัวใจ"
+                ],
+                ans: 3,
+                correct_exp: "อาการหน้าอกยุบตอนหายใจเข้าและโป่งตอนหายใจออก (Paradoxical chest movement) เป็นอาการเฉพาะของภาวะ Flail chest (อกรวน) ซึ่งเกิดจากกระดูกซี่โครงหัก 2 ซี่ขึ้นไปและหักมากกว่า 2 ตำแหน่ง ทำให้ผนังทรวงอกหลุดลอย การหายใจล้มเหลว (สังเกตจาก PaO2 ต่ำมาก) การรักษาที่ดีที่สุดคือการทำ \"Internal splinting (การดามจากภายใน)\" โดยการใส่ท่อช่วยหายใจและต่อเครื่องช่วยหายใจแรงดันบวก (PEEP) เพื่อดันผนังทรวงอกให้กางออกและแลกเปลี่ยนก๊าซได้",
+                wrong_exp: "ข้อ 1. เป็นการรักษา Tension pneumothorax <br>ข้อ 2. ห้ามใช้ผ้ารัดหน้าอกแน่นๆ เด็ดขาด เพราะจะทำให้ปอดขยายไม่ได้และเกิดปอดแฟบ (Atelectasis) <br>ข้อ 4. เป็นการรักษา Cardiac tamponade",
+                trick: "อกรวน (Flail chest) = หายใจเข้า-ยุบ หายใจออก-โป่ง (สวนทางชาวบ้าน) -> ห้ามรัดหน้าอก -> รักษาด้วยการเป่าลมดามจากข้างใน (ใส่ Tube ต่อ Ventilator)",
+                flip_trick: "หากโจทย์ถามวิเคราะห์ลึกไปอีกว่า \"ในผู้ป่วยอกรวน (Flail chest) สาเหตุสำคัญใดที่ทำให้ผู้ป่วยมีอาการความดันโลหิตตกอย่างรุนแรง (ช็อก) นอกเหนือจากเรื่องปอดช้ำและการขาดออกซิเจน?\" คำตอบ: ทริคคือให้มองหาช้อยส์ที่อธิบายภาวะ \"Mediastinal flutter (ช่องกลางอกแกว่งไปมา)\" ครับ เพราะเวลาที่หน้าอกข้างที่หักมันยุบๆ โป่งๆ สวนทางกัน มันจะดึงให้หัวใจและหลอดเลือดดำใหญ่ที่อยู่ตรงกลาง (Mediastinum) แกว่งซ้ายทีขวาทีตามจังหวะหายใจ ส่งผลให้ \"เลือดดำไหลกลับเข้าสู่หัวใจได้น้อยลง (Decreased venous return)\" เมื่อเลือดเข้าหัวใจน้อย เลือดที่ปั๊มออกไปเลี้ยงร่างกายก็ลดลง ความดันโลหิตจึงตกฮวบ"
+            },
+            {
+                id: 34,
+                q: "ผู้ป่วยชายอายุ 30 ปี ถูกตีที่ศีรษะด้วยของแข็ง มีรอยฟกช้ำหลังใบหู (Battle's sign) และมีรอยช้ำรอบดวงตาทั้งสองข้าง (Raccoon eyes) มีของเหลวใสปนเลือดเล็กน้อยไหลออกจากจมูก (Rhinorrhea) สัญญาณชีพปกติ พยาบาลนำของเหลวใสนั้นมาหยดลงบนกระดาษกรอง พบว่าเลือดจับตัวอยู่ตรงกลางและมีวงแหวนสีใสกระจายล้อมรอบ (Positive Halo sign) การพยาบาลในข้อใดเป็น ข้อห้ามเด็ดขาด (Absolute Contraindication) สำหรับผู้ป่วยรายนี้?",
+                choices: [
+                    "การใส่สายยางทางจมูกถึงกระเพาะอาหาร (Nasogastric tube insertion)",
+                    "การจัดท่านอนศีรษะสูง 30 องศา (Elevate HOB 30°)",
+                    "การประเมินสัญญาณชีพทางระบบประสาท (Neuro sign) ทุก 1 ชั่วโมง",
+                    "การให้ยาแก้ปวดกลุ่ม Paracetamol เมื่อผู้ป่วยมีไข้หรือปวดศีรษะ"
+                ],
+                ans: 1,
+                correct_exp: "อาการ Battle's sign, Raccoon eyes และของเหลวใสไหลจากจมูกที่มี Halo sign บวก (ยืนยันว่าเป็นน้ำไขสันหลัง - CSF) เป็นอาการคลาสสิกของภาวะ กะโหลกศีรษะส่วนฐานหัก (Fracture base of skull) ซึ่งฐานกะโหลกบริเวณจมูกและสมองจะเชื่อมทะลุกัน หัตถการที่ห้ามทำเด็ดขาดคือ การใส่สาย NG tube ทางจมูก เพราะสายอาจแทงทะลุผ่านรอยแตกของฐานกะโหลกเข้าไปขดอยู่ในเนื้อสมองได้ (หากต้องใส่สายอาหารต้องใส่ทางปาก - Orogastric tube แทน)",
+                wrong_exp: "ข้อ 2, 3, และ 4 เป็นการพยาบาลที่ถูกต้องและควรทำในผู้ป่วยบาดเจ็บที่ศีรษะเพื่อประเมินอาการและลดความดันในกะโหลก (IICP)",
+                trick: "ช้ำหลังหู ช้ำรอบตา น้ำใสไหลออกจากจมูก/หู = ฐานกะโหลกแตก -> ห้ามยัดอะไรเข้าจมูกเด็ดขาด (ห้าม NG, ห้าม Suction ลึก) ระวังแทงทะลุสมอง!",
+                flip_trick: "หากโจทย์ถาม \"การดูแลของเหลวใสที่ไหลจากหูหรือจมูก\" คำตอบคือ \"ห้ามอุด ห้ามสั่งจมูก ให้ใช้ผ้าก๊อซสะอาดซับไว้หลวมๆ เพื่อระบายและป้องกันการติดเชื้อย้อนกลับเข้าสมอง\""
+            },
+            {
+                id: 35,
+                q: "ผู้ป่วยชายประสบอุบัติเหตุถูกเครื่องจักรทับบริเวณอุ้งเชิงกราน แพทย์สงสัยกระเพาะปัสสาวะฉีกขาด (Ruptured bladder) และท่อปัสสาวะฉีกขาด (Urethral injury) ข้อบ่งชี้ (Sign) ใดที่พยาบาลตรวจพบแล้วต้องรายงานแพทย์ทันที และห้ามทำการสวนปัสสาวะด้วยสาย Foley catheter โดยเด็ดขาด?",
+                choices: [
+                    "คลำพบก้อนคั่งบริเวณเหนือหัวเหน่า (Suprapubic distension)",
+                    "มีหยดเลือดไหลซึมออกมาจากรูเปิดของท่อปัสสาวะ (Blood at the urethral meatus)",
+                    "ผู้ป่วยบ่นปวดบริเวณท้องน้อยและรู้สึกอยากถ่ายปัสสาวะตลอดเวลา",
+                    "ปัสสาวะที่ไหลออกมามีสีแดงคล้ำคล้ายน้ำล้างเนื้อ (Gross hematuria)"
+                ],
+                ans: 2,
+                correct_exp: "สัญญาณเตือนที่สำคัญที่สุดของท่อปัสสาวะฉีกขาด (Urethral injury) ซึ่งมักมาพร้อมกับกระดูกเชิงกรานหัก คือ \"มีหยดเลือดที่ปลายเปิดท่อปัสสาวะ (Blood at meatus)\" และอาจพบถุงอัณฑะบวมช้ำ หากพยาบาลพบอาการนี้ ต้องงดการใส่สาย Foley catheter เด็ดขาด เพราะการแทงสายสวนเข้าไปจะยิ่งไปทำให้รอยฉีกขาดของท่อปัสสาวะฉีกขาดแยกออกจากกันโดยสมบูรณ์ (Complete transection)",
+                wrong_exp: "ข้อ 1. และ 3. เป็นอาการของกระเพาะปัสสาวะโป่งตึง <br>ข้อ 4. ปัสสาวะเป็นเลือดแดงสดพบได้ในกระเพาะปัสสาวะช้ำหรือไตบาดเจ็บ แต่ตราบใดที่ไม่มีเลือดหยดที่ปลายท่อ ก็ยังพอพิจารณาใส่ด้วยความระมัดระวังโดยแพทย์ได้",
+                trick: "กระดูกเชิงกรานหัก + มีเลือดหยดติ่งๆ ที่ปลายจู๋ = ท่อฉีกขาด -> ห้ามสวนปัสสาวะเด็ดขาด! (ให้หมอศัลยกรรมทางเดินปัสสาวะพิจารณาทำ Cystostomy เจาะหน้าท้องแทน)",
+                flip_trick: "หากโจทย์ถามต่อว่า เมื่อพบอาการนี้และห้ามสวนปัสสาวะแล้ว \"แพทย์จะสั่งตรวจพิเศษใดเพื่อยืนยันรอยฉีกขาดของท่อปัสสาวะก่อนทำการรักษา?\" คำตอบคือ \"การฉีดสารทึบรังสีดูท่อปัสสาวะ (Retrograde Urethrogram: RUG)\" ครับ (ข้อสอบมักหลอกช้อยส์ว่า ให้พยาบาลลองเปลี่ยนไปใช้สายสวนขนาดเล็กๆ แทน ซึ่งผิดและห้ามทำเด็ดขาด)"
+            },
+            {
+                id: 36,
+                q: "ผู้ป่วยชายอายุ 28 ปี ประสบอุบัติเหตุตกต้นไม้ มีการบาดเจ็บของไขสันหลังระดับ T4 (Spinal cord injury at T4) เป็นอัมพาตครึ่งท่อนล่าง พักรักษาตัวในหอผู้ป่วยได้ 1 เดือน วันนี้ผู้ป่วยบ่นปวดศีรษะตุบๆ อย่างรุนแรง (Bounding headache) พยาบาลประเมินพบ ใบหน้าและหน้าอกส่วนบนแดงจัด เหงื่อแตกโชก สัญญาณชีพ: BP 220/120 mmHg, HR 45 ครั้ง/นาที การพยาบาลอันดับแรกที่ช่วยลดภาวะวิกฤตนี้คือข้อใด?",
+                choices: [
+                    "จัดให้ผู้ป่วยนอนราบ (Supine) เพื่อให้เลือดไปเลี้ยงสมอง และรายงานแพทย์",
+                    "ปรับเตียงให้ผู้ป่วยนั่งตัวตรงศีรษะสูง 90 องศา (High Fowler's position) ทันที",
+                    "ดูแลให้ยาลดความดันโลหิตชนิดฉีดเข้าหลอดเลือดดำ (IV Antihypertensive) ตามแผนการรักษา",
+                    "ตรวจสอบการอุดตันของสายสวนปัสสาวะ หรือตรวจสอบภาวะท้องผูก"
+                ],
+                ans: 2,
+                correct_exp: "อาการปวดหัวตุบๆ ความดันโลหิตสูงปรี๊ด (220/120) ชีพจรช้า และหน้าแดงเหงื่อแตกเหนือระดับไขสันหลังที่บาดเจ็บ (ระดับ T4 ขึ้นไป) เป็นภาวะวิกฤตที่เรียกว่า Autonomic Dysreflexia ซึ่งเป็นภาวะแทรกซ้อนที่อันตรายถึงชีวิต (เสี่ยงเส้นเลือดในสมองแตก) สาเหตุมักเกิดจากสิ่งเร้าใต้ระดับที่บาดเจ็บ (เช่น กระเพาะปัสสาวะคัดตึง สายสวนตัน หรือท้องผูก) การพยาบาลอันดับแรก (First priority) เพื่อป้องกันเส้นเลือดในสมองแตกคือ การจับผู้ป่วยนั่งตัวตรง 90 องศา หรือห้อยขาข้างเตียง เพื่ออาศัยแรงโน้มถ่วงทำให้เลือดไหลกลับลงสู่ส่วนล่างของร่างกาย ช่วยลดความดันโลหิตที่สมองได้ทันที",
+                wrong_exp: "ข้อ 1. การนอนราบจะยิ่งทำให้เลือดพุ่งขึ้นสมอง เสี่ยงสมองแตกตาย <br>ข้อ 3. การให้ยาเป็นขั้นตอนท้ายๆ หากแก้ไขสาเหตุแล้วความดันยังไม่ลง <br>ข้อ 4. การตรวจสอบสายสวนปัสสาวะ (สาเหตุหลัก) เป็นสิ่งที่ต้องทำเป็น อันดับที่ 2 ทันทีหลังจากจับผู้ป่วยนั่งขึ้นแล้ว",
+                trick: "SCI ระดับสูง (เหนือ T6) + ความดันพุ่งปรี๊ด ปวดหัวตุบๆ = Autonomic Dysreflexia -> 1. จับนั่งหัวสูงทันที -> 2. หาต้นเหตุ (ส่วนใหญ่คือปวดฉี่/สาย Foley ตัน) คลายเสื้อผ้าให้หลวม",
+                flip_trick: "หากโจทย์ถามถึง \"การพยาบาลอันดับต่อไป (Next action)\" หลังจากจับผู้ป่วยนั่งศีรษะสูงแล้ว หรือถามหา \"สาเหตุที่ต้องรีบไปประเมินเป็นอันดับแรก\" คำตอบ: พยาบาลต้องรีบ \"ตรวจสอบสายสวนปัสสาวะว่าพับงออุดตันหรือไม่ หรือคลำประเมินกระเพาะปัสสาวะคัดตึง (Bladder distention)\" ครับ เพราะกระเพาะปัสสาวะที่โป่งตึงเป็นสาเหตุอันดับ 1 ที่ไปกระตุ้นระบบประสาทอัตโนมัติให้ทำงานผิดปกติจนความดันพุ่งปรี๊ด"
+            },
+            {
+                id: 37,
+                q: "ผู้ป่วยชายอายุ 40 ปี น้ำหนักตัว 60 กิโลกรัม ถูกไฟไหม้ระดับความลึก 2 (Deep partial thickness) พื้นที่ที่ถูกไฟไหม้ได้แก่ แขนทั้งสองข้าง (Entire both arms) ลำตัวด้านหน้าทั้งหมด (Entire anterior trunk) และอวัยวะเพศ (Genitals) แพทย์แผนกฉุกเฉินสั่งการรักษาให้สารน้ำ Ringer's Lactate (RL) ตามสูตร Parkland formula ปริมาณสารน้ำที่ผู้ป่วยต้องได้รับใน 8 ชั่วโมงแรก มีปริมาณเท่าใด? (สมมติให้เวลาที่เกิดเหตุและเวลาที่เริ่มให้สารน้ำคือเวลาเดียวกัน)",
+                choices: [
+                    "4,320 mL",
+                    "4,440 mL",
+                    "8,640 mL",
+                    "8,880 mL"
+                ],
+                ans: 2,
+                correct_exp: "1. คำนวณพื้นที่ผิวไฟไหม้ (%TBSA) ด้วย Rule of Nines: แขน 2 ข้าง (ข้างละ 9%) = 18%, ลำตัวด้านหน้าทั้งหมด = 18%, อวัยวะเพศ = 1% รวม %TBSA = 18+18+1 = 37%<br>2. คำนวณปริมาณน้ำทั้งหมดใน 24 ชั่วโมง (Parkland): 4 x 60 kg x 37% = 8,880 mL (นี่คือน้ำทั้งหมดใน 24 ชม.)<br>3. แบ่งให้น้ำ: กฎคือ ครึ่งหนึ่งของปริมาณทั้งหมด (50%) ให้ใน 8 ชั่วโมงแรก = 8,880 / 2 = 4,440 mL",
+                wrong_exp: "ข้อ 1. คำนวณ %TBSA ผิด (ลืมบวกอวัยวะเพศ) <br>ข้อ 3. คำนวณ %TBSA ผิด และไม่หารครึ่ง <br>ข้อ 4. คือปริมาณน้ำทั้งหมด 24 ชั่วโมง ไม่ใช่ 8 ชั่วโมงแรก",
+                trick: "Parkland = 4 x น้ำหนัก x พื้นที่ไหม้ / ได้ตัวเลขมา จับหาร 2 -> ครึ่งแรกให้ดริปหมดภายใน 8 ชม. แรก / อีกครึ่งที่เหลือค่อยๆ ดริปใน 16 ชม. ต่อมา",
+                flip_trick: "หากโจทย์ถามอัตราการหยด (Rate IV) ใน 8 ชม.แรก ของข้อนี้ ก็เอา 4,440 หาร 8 = 555 mL/hr"
+            },
+            {
+                id: 38,
+                q: "ผู้ป่วยหญิงติดอยู่ในอาคารที่เกิดเพลิงไหม้เป็นเวลา 15 นาที หน่วยกู้ภัยช่วยออกมาได้ แรกรับมีรอยไหม้ที่บริเวณใบหน้าและลำคอ ขนจมูกไหม้เกรียม (Singed nasal hair) เสียงแหบ (Hoarseness) ไอมีเสมหะสีดำปน (Carbonaceous sputum) สัญญาณชีพ: BP 110/70 mmHg, HR 110 ครั้ง/นาที, RR 26 ครั้ง/นาที, SpO2 96% ข้อใดคือปัญหาและแนวทางการพยาบาลที่ต้องเฝ้าระวังอย่างใกล้ชิดและเตรียมการรับมือเป็นอันดับแรก?",
+                choices: [
+                    "การติดเชื้อที่บาดแผลไฟไหม้บริเวณใบหน้า; เตรียมทำแผลด้วยหลัก Aseptic technique",
+                    "ภาวะช็อกจากการสูญเสียสารน้ำ; เตรียมเปิดเส้นเลือดและให้สารน้ำตามสูตร Parkland",
+                    "ภาวะทางเดินหายใจส่วนบนบวมอุดกั้น (Airway edema); ดูแลให้ออกซิเจน 100% และเตรียมอุปกรณ์ใส่ท่อช่วยหายใจ (Prophylactic intubation)",
+                    "ภาวะเป็นพิษจากคาร์บอนมอนอกไซด์ (CO poisoning); เจาะเลือดตรวจค่าความสมบูรณ์ของเม็ดเลือด (CBC)"
+                ],
+                ans: 3,
+                correct_exp: "รอยไหม้ที่หน้า ขนจมูกเกรียม เสียงแหบ เสมหะดำ ล้วนเป็นสัญญาณเตือนภัยขั้นสูงสุดของ Inhalation injury (การบาดเจ็บของทางเดินหายใจจากการสูดดมความร้อนและควัน) แม้ตอนนี้ SpO2 ยังดี (96%) แต่ความร้อนจะทำให้เนื้อเยื่อหลอดลมบวมพองขึ้นเรื่อยๆ อย่างรวดเร็ว (Airway edema) จนอุดตันและขาดอากาศหายใจเสียชีวิต การพยาบาลที่สำคัญที่สุดคือการให้ออกซิเจน 100% และ เตรียม Set ท่อช่วยหายใจ เพื่อให้แพทย์พิจารณาใส่ท่อกันไว้ก่อน (Prophylactic intubation) ก่อนที่คอจะบวมจนใส่ท่อไม่ได้",
+                wrong_exp: "ข้อ 1. และ 2. สำคัญแต่ในสถานการณ์ไฟไหม้บริเวณใบหน้า/ทางเดินหายใจ (A - Airway) ต้องมาก่อน C - Circulation และ Infection เสมอ <br>ข้อ 4. การสงสัย CO poisoning เป็นสิ่งที่ถูกต้อง แต่การเจาะ CBC ไม่ช่วยประเมิน ต้องเจาะ ABG เพื่อดูค่า Carboxyhemoglobin (COHb)",
+                trick: "ไฟไหม้ที่แคบ + ขนจมูกเกรียม เสียงแหบ น้ำลายดำ = ทางเดินหายใจโดนย่าง (Inhalation injury) -> เดี๋ยวคอจะบวมจนหายใจไม่ได้ -> เตรียมใส่ Tube ด่วน!",
+                flip_trick: "หากโจทย์บอกว่าผู้ป่วยถูกไฟไหม้ใน \"ห้องปิดทึบ\" รู้สึกตัวซึมลง แต่พยาบาลวัด SpO2 ปลายนิ้วได้ 99-100% ทริคคือ \"ห้ามเชื่อค่า SpO2 ปลายนิ้วเด็ดขาด!\" เพราะเครื่องวัดจะแยกไม่ออกระหว่างออกซิเจนกับก๊าซคาร์บอนมอนอกไซด์ (CO) ที่จับกับเม็ดเลือดแดง ผู้ป่วยอาจกำลังขาดออกซิเจนรุนแรงจาก CO Poisoning พยาบาลต้อง \"รีบให้ออกซิเจน 100% Mask with bag และเตรียมเจาะเลือด ABG เพื่อดูค่า COHb\""
+            },
+            {
+                id: 39,
+                q: "เกิดเหตุการณ์แผ่นดินไหว อาคารถล่มทับประชาชนจำนวนมาก (Mass casualty incident) พยาบาลที่จุดคัดกรอง (Triage) ทำการประเมินผู้บาดเจ็บด้วยหลักการ START Triage (Simple Triage and Rapid Treatment) ผู้บาดเจ็บรายใดสมควรได้รับการติด \"ป้ายสีแดง (Red tag - Immediate)\" มากที่สุด?",
+                choices: [
+                    "ชายอายุ 20 ปี มีบาดแผลถลอกตื้นๆ บริเวณแขนและขา ร้องไห้ด้วยความตกใจ สามารถเดินมาที่จุดคัดกรองได้เอง",
+                    "หญิงอายุ 35 ปี มีบาดแผลฉีกขาดขนาดใหญ่ที่หน้าท้อง ลำไส้ทะลัก (Evisceration) หายใจ 32 ครั้ง/นาที คลำชีพจรที่ข้อมือ (Radial pulse) ไม่ได้",
+                    "ชายอายุ 50 ปี ขาทั้งสองข้างถูกคานปูนทับจนแหลกเหลว ไม่รู้สึกตัว ไม่มีการหายใจ (Apnea) พยาบาลลองเปิดทางเดินหายใจแล้วแต่ก็ยังคงไม่มีการหายใจ",
+                    "หญิงอายุ 60 ปี กระดูกต้นแขนซ้ายหักแบบปิด (Closed fracture) หายใจ 20 ครั้ง/นาที คลำชีพจรที่ข้อมือได้ชัดเจน ทำตามคำสั่งได้"
+                ],
+                ans: 2,
+                correct_exp: "ตามหลัก START Triage สีแดง (Immediate/วิกฤต) คือผู้ป่วยที่คุกคามชีวิตแต่มีโอกาสรอดหากได้รับการรักษาทันที เกณฑ์สีแดงคือ (1) หายใจ > 30 ครั้ง/นาที หรือ (2) คลำชีพจร Radial ไม่ได้/Cap refill > 2 วิ หรือ (3) ทำตามคำสั่งไม่ได้ (ซึม) ผู้ป่วยข้อ 2. เข้าเกณฑ์สีแดงถึง 2 ข้อ (หายใจ 32, คลำ Radial ไม่ได้ซึ่งแปลว่าช็อกความดันตก)",
+                wrong_exp: "ข้อ 1. เดินได้ จัดเป็น สีเขียว (Minor/บาดเจ็บเล็กน้อย) <br>ข้อ 3. ไม่หายใจและเปิด Airway แล้วก็ยังไม่หายใจ จัดเป็น สีดำ (Deceased/เสียชีวิตหรือโอกาสรอดริบหรี่) ในภัยพิบัติเราจะไม่ทำ CPR เพื่อสงวนทรัพยากรให้คนที่รอดแน่ๆ <br>ข้อ 4. หายใจปกติ ชีพจรปกติ รู้เรื่อง จัดเป็น สีเหลือง (Delayed/รอได้)",
+                trick: "START Triage สีแดง = หายใจเกิน 30 / คลำข้อมือไม่เจอ (ช็อก) / สั่งไม่ทำตาม (ซึม) / ถ้าไม่หายใจ+ดึงคอแล้วก็ยังไม่หายใจ = ปล่อยผ่าน (สีดำ)",
+                flip_trick: "ข้อสอบมักชอบหลอกเรื่อง \"ป้ายสีดำ (เสียชีวิต/ไม่รอด)\" ครับ หากโจทย์บอกว่าพบผู้ป่วย \"ไม่หายใจ (Apnea)\" ทริคคือ \"อย่าเพิ่งรีบติดป้ายดำทันที!\" พยาบาลต้องลอง \"เปิดทางเดินหายใจ (Head tilt-chin lift หรือ Jaw thrust)\" ดูก่อน 1 ครั้ง ถ้าเปิดแล้วผู้ป่วยเฮือกกลับมาหายใจได้ ให้ติด ป้ายสีแดง แต่ถ้าเปิดทางเดินหายใจแล้วยังนิ่งสนิท ไม่หายใจ ถึงจะค่อยติดป้ายสีดำ"
+            },
+            {
+                id: 40,
+                q: "ในการจัดการสาธารณภัย (Disaster Management) แบ่งออกเป็น 4 ระยะ คือ การเตรียมพร้อม (Preparedness), การป้องกัน/ลดผลกระทบ (Prevention/Mitigation), การตอบสนอง (Response), และการฟื้นฟู (Rehabilitation) กิจกรรมในข้อใดจัดอยู่ในระยะ \"การเตรียมความพร้อม (Preparedness)\"?",
+                choices: [
+                    "การส่งทีมแพทย์กู้ชีพขั้นสูง (MERT) ลงพื้นที่เกิดเหตุสึนามิทันทีหลังจากคลื่นสงบ",
+                    "การจัดซ้อมแผนรับมืออุบัติภัยหมู่ประจำปีของโรงพยาบาลร่วมกับหน่วยกู้ภัยในชุมชน",
+                    "การฉีดวัคซีนป้องกันโรคบาดทะยักและการฟื้นฟูสภาพจิตใจ (Psychological First Aid) ให้กับผู้รอดชีวิตจากเหตุการณ์น้ำท่วมใหญ่",
+                    "การสร้างเขื่อนหรือพนังกั้นน้ำที่แข็งแรงเพื่อป้องกันน้ำท่วมเข้าสู่ชุมชนและนิคมอุตสาหกรรม"
+                ],
+                ans: 2,
+                correct_exp: "การจัดซ้อมแผน (Drill/Exercise), การสต็อกเวชภัณฑ์, การให้ความรู้ก่อนเกิดเหตุ เป็นการเตรียมตัวก่อนที่ภัยจะมาถึง ซึ่งจัดอยู่ในระยะ \"การเตรียมความพร้อม (Preparedness)\"",
+                wrong_exp: "ข้อ 1. การลงพื้นที่ช่วยชีวิตทันที คือระยะ การตอบสนอง (Response) <br>ข้อ 3. การฟื้นฟูจิตใจและฉีดวัคซีนหลังเหตุการณ์สงบแล้ว คือระยะ การฟื้นฟู (Rehabilitation/Recovery) <br>ข้อ 4. การสร้างเขื่อนหรือโครงสร้างพื้นฐานเพื่อไม่ให้เกิดภัยหรือลดความรุนแรง คือระยะ การป้องกัน (Prevention/Mitigation)",
+                trick: "ป้องกัน = สร้างเขื่อน / เตรียมพร้อม = ซ้อมแผน เตรียมของ / ตอบสนอง = ช่วยชีวิต คัดกรอง / ฟื้นฟู = ปลอบใจ สร้างบ้านใหม่",
+                flip_trick: "ข้อสอบชอบเอาระยะ \"การเตรียมความพร้อม (Preparedness)\" มาหลอกปนกับ \"การป้องกัน/ลดผลกระทบ (Prevention/Mitigation)\" ครับ ทริคแยกระหว่าง 2 ระยะนี้คือ: ถ้าเป็นการกระทำกับ คน/สิ่งของชั่วคราว (เช่น ซ้อมหนีไฟ, ซื้อยาตุน, จัดกระเป๋ายังชีพ) = Preparedness แต่ถ้าเป็นการไปทำกับ โครงสร้างถาวร/กฎหมาย (เช่น สร้างเขื่อนกั้นน้ำ, สร้างตึกต้านแผ่นดินไหว, ออกกฎหมายห้ามเผาป่า) = Prevention/Mitigation"
+            }
+        ];
+
+        let questions = [];
+        let currentIndex = 0;
+        let answeredState = [];
+        let timerInterval = null;
+        let totalSeconds = 0;
+        let isReviewMode = false;
+
+        function startQuiz() {
+            questions = [...allQuestions].sort(() => Math.random() - 0.5);
+            answeredState = new Array(questions.length).fill(null);
+            isReviewMode = false;
+            
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            document.getElementById('question-mode-title').innerText = "คำถาม";
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => { totalSeconds++; updateTimerDisplay(); }, 1000);
+            
+            currentIndex = 0;
+            updateJumpSelect();
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = min + ":" + sec;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.q;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            const prefixes = ['ก.', 'ข.', 'ค.', 'ง.'];
+            q.choices.forEach((cText, i) => {
+                const choiceId = i + 1;
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-2xl p-4 text-left group relative shadow-sm hover:border-blue-400 flex items-start gap-3 transition-all active:scale-[0.98]';
+                
+                const isCorrect = (q.ans === choiceId);
+                
+                if (isReviewMode) {
+                    btn.disabled = true;
+                    if (isCorrect) {
+                        btn.classList.add('correct');
+                    } else if (choiceId === userAns) {
+                        btn.classList.add('wrong');
+                    } else {
+                        btn.classList.add('opacity-50');
+                    }
+                    
+                    let markClass = isCorrect ? 'correct-mark' : (userAns === choiceId ? 'wrong-mark' : '');
+                    btn.innerHTML = '<div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ' + markClass + '">' + prefixes[i] + '</div>' +
+                                    '<span class="text-slate-700 text-[15px] font-medium mt-1 leading-snug">' + cText + '</span>';
+                } else {
+                    if (userAns === choiceId) {
+                        btn.classList.add('selected-choice');
+                    }
+                    btn.onclick = () => { answeredState[index] = choiceId; renderQuestion(index); };
+                    
+                    let markClass = userAns === choiceId ? 'selected-choice-mark' : '';
+                    btn.innerHTML = '<div class="flex-shrink-0 w-8 h-8 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ' + markClass + '">' + prefixes[i] + '</div>' +
+                                    '<span class="text-slate-700 text-[15px] font-medium mt-1 leading-snug">' + cText + '</span>';
+                }
+                
+                container.appendChild(btn);
+            });
+
+            if (isReviewMode) {
+                expBox.classList.remove('hidden');
+                
+                let expHtml = '<div class="space-y-4">' +
+                              '<div class="bg-blue-50/80 p-4 rounded-xl border border-blue-200 mb-2">' +
+                              '<span class="font-bold text-blue-800 text-base">เฉลย: ' + prefixes[q.ans-1] + ' ' + q.choices[q.ans-1] + '</span>' +
+                              '</div>';
+
+                if (q.correct_exp) {
+                    expHtml += '<div class="bg-emerald-50/80 p-3.5 rounded-xl border border-emerald-200">' +
+                               '<div class="font-bold text-emerald-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> เหตุผลที่ถูกต้อง' +
+                               '</div>' +
+                               '<p class="text-slate-700 ml-5.5 leading-relaxed text-[14.5px]">' + q.correct_exp + '</p>' +
+                               '</div>';
+                }
+
+                if (q.wrong_exp) {
+                    expHtml += '<div class="bg-red-50/80 p-3.5 rounded-xl border border-red-200">' +
+                               '<div class="font-bold text-red-600 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> เหตุผลข้ออื่นที่ไม่ถูกต้อง' +
+                               '</div>' +
+                               '<p class="text-slate-700 ml-5.5 leading-relaxed text-[14.5px]">' + q.wrong_exp + '</p>' +
+                               '</div>';
+                }
+
+                if (q.trick) {
+                    expHtml += '<div class="bg-amber-50/80 p-3.5 rounded-xl border border-amber-200 shadow-sm">' +
+                               '<div class="font-bold text-amber-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> 💡 ทริคจำ' +
+                               '</div>' +
+                               '<p class="text-slate-800 ml-5.5 font-semibold text-[14.5px] leading-relaxed">' + q.trick + '</p>' +
+                               '</div>';
+                }
+
+                if (q.flip_trick) {
+                    expHtml += '<div class="bg-purple-50/80 p-3.5 rounded-xl border border-purple-200 shadow-sm">' +
+                               '<div class="font-bold text-purple-700 flex items-center gap-1.5 mb-1.5">' +
+                               '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> 🔄 ทริคจำหากโจทย์พลิกแพลง' +
+                               '</div>' +
+                               '<p class="text-slate-800 ml-5.5 font-semibold text-[14.5px] leading-relaxed">' + q.flip_trick + '</p>' +
+                               '</div>';
+                }
+
+                expHtml += '</div>';
+                document.getElementById('explanation-content').innerHTML = expHtml;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            if (index === questions.length - 1) {
+                if(isReviewMode) {
+                    nextText.innerText = "สรุปผล";
+                    nextBtn.onclick = () => {
+                        document.getElementById('question-view').classList.add('hidden');
+                        document.getElementById('result-screen').classList.remove('hidden');
+                    };
+                    nextBtn.className = "px-4 py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-md flex items-center justify-center gap-2";
+                } else {
+                    nextText.innerText = "ส่งข้อสอบ";
+                    nextBtn.onclick = finishQuiz;
+                    nextBtn.className = "px-4 py-3 rounded-xl bg-orange-500 text-white font-bold hover:bg-orange-600 shadow-md flex items-center justify-center gap-2";
+                }
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-md flex items-center justify-center gap-2";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            const unanswered = answeredState.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if(!confirm("คุณยังไม่ได้ตอบคำถามอีก " + unanswered + " ข้อ ยืนยันที่จะส่งข้อสอบหรือไม่?")) return;
+            }
+
+            clearInterval(timerInterval);
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].ans) score++; });
+            
+            const percent = Math.round((score / questions.length) * 100);
+            
+            document.getElementById('result-score').innerText = score + " / " + questions.length;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = percent + "%";
+
+            const resultImg = document.getElementById('result-image');
+            const resultTitle = document.getElementById('result-title');
+            
+            if (percent >= 60) {
+                resultImg.src = "https://lh3.googleusercontent.com/pw/AP1GczPLGnh70tcB9zQnFe8i3oi8EtgYdBZX-5hMHKcPAZ_l_1S4cj0Nn3dKiqIV9iP-yeOzQbjlNN4wXlf2xf8GWTcWnrvCzQbLsyGNjTcikYW5BbOUHuiFsMvjL2q0i2_i5og9CylvBeCNFm9IyvNrqwsPhg=w628-h768-s-no-gm?authuser=0";
+                resultTitle.innerText = "ยินดีด้วย! คุณสอบผ่าน";
+                resultTitle.className = "text-2xl font-bold text-emerald-600 tracking-tight text-center";
+            } else {
+                resultImg.src = "https://lh3.googleusercontent.com/pw/AP1GczNpQOH5YWD9gm-eMDWYH8msCzYqz-R3x-s5UGikgHX25MBmzjkzoilkRN7U-35UPX2aIZCUIasWoSTaOxSEUBKaAn9n5pzezFVZnnIjRLIfuI57__YsoHpKTR8oofpoDa2HAU225AzncggyKdvZwfit3Q=w923-h768-s-no-gm?authuser=0";
+                resultTitle.innerText = "พยายามใหม่อีกนิดนะ!";
+                resultTitle.className = "text-2xl font-bold text-orange-500 tracking-tight text-center";
+            }
+        }
+
+        function viewReview() {
+            isReviewMode = true;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            document.getElementById('question-mode-title').innerText = "ตรวจสอบคำตอบและคำอธิบาย";
+            currentIndex = 0; 
+            updateJumpSelect();
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        function updateJumpSelect() {
+            const select = document.getElementById('jump-select');
+            select.innerHTML = '<option value="">-- ข้ามไปยังข้อ --</option>';
+            questions.forEach((q, i) => {
+                const opt = document.createElement('option');
+                opt.value = i;
+                let status = "";
+                if(isReviewMode) {
+                    status = answeredState[i] === q.ans ? "✅ " : "❌ ";
+                } else {
+                    status = answeredState[i] !== null ? "✓ " : "⏳ ";
+                }
+                opt.innerText = status + "ข้อ " + (i+1) + ": " + q.q.substring(0, 30) + "...";
+                select.appendChild(opt);
+            });
+        }
+
+        document.getElementById('display-total-q').innerText = "จำนวน " + allQuestions.length + " ข้อ";
+        document.getElementById('total-q').innerText = allQuestions.length;
+    </script>
+</body>
+</html>
